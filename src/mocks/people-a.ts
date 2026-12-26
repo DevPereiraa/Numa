@@ -5,7 +5,7 @@ import { l } from './catalog'
 /** Teams Canvas and Foundation */
 export const peopleA = (): Person[] => [
   person({
-    id: 'marina', first: 'Marina', last: 'Duarte', role: l('Senior Product Designer', 'Designer de Produto Sênior', 'Diseñadora de Producto Sénior'),
+    id: 'emily', first: 'Emily', last: 'Parker', role: l('Senior Product Designer', 'Designer de Produto Sênior', 'Diseñadora de Producto Sénior'),
     departmentId: 'design', teamId: 'canvas', managerId: 'theo', location: 'São Paulo', joinedDays: 1190, availability: 'available',
     headline: l('I draw the problem before I draw the screen.', 'Desenho o problema antes de desenhar a tela.', 'Dibujo el problema antes de dibujar la pantalla.'),
     intro: l(
@@ -36,9 +36,9 @@ export const peopleA = (): Person[] => [
     interests: ['ceramics', 'cinema', 'cooking'], mentor: false,
     tone: 'lilac',
     voice: [38, l(
-      'Hi, I am Marina, ma-REE-na. I design products at Numa Studio. If you have a tangled problem, bring it to me before you try to tidy it up. I like it better that way.',
-      'Oi, eu sou a Marina. Desenho produtos na Numa Studio. Se você tem um problema embolado, traga para mim antes de tentar arrumar. Gosto mais assim.',
-      'Hola, soy Marina. Diseño productos en Numa Studio. Si tienes un problema enredado, tráemelo antes de ordenarlo. Así me gusta más.')],
+      'Hi, I am Emily. I design products at Numa Studio. If you have a tangled problem, bring it to me before you try to tidy it up. I like it better that way.',
+      'Oi, eu sou a Emily. Desenho produtos na Numa Studio. Se você tem um problema embolado, traga para mim antes de tentar arrumar. Gosto mais assim.',
+      'Hola, soy Emily. Diseño productos en Numa Studio. Si tienes un problema enredado, tráemelo antes de ordenarlo. Así me gusta más.')],
     journey: [
       ['project', 1010, l('Redesigned the onboarding of the Lumen app', 'Redesenhei o onboarding do app Lumen', 'Rediseñé la bienvenida de la app Lumen'), l('My first project here. I learned to say “I do not know yet”.', 'Meu primeiro projeto aqui. Aprendi a dizer “ainda não sei”.', 'Mi primer proyecto aquí. Aprendí a decir “todavía no lo sé”.')],
       ['role', 640, l('Became Senior Product Designer', 'Virei Designer de Produto Sênior', 'Pasé a Diseñadora de Producto Sénior')],
@@ -87,7 +87,7 @@ export const peopleA = (): Person[] => [
     need: [['learn', l('Tests I will not hate maintaining', 'Testes que eu não odeie manter', 'Pruebas que no odie mantener')]],
     interests: ['music', 'cooking', 'boardGames'],
     tone: 'yellow',
-    journey: [['project', 402, l('Co-built the shared component library', 'Construí com a Marina a biblioteca de componentes', 'Construí con Marina la biblioteca de componentes')], ['achievement', 120, l('Cut the Lumen loading time in half', 'Reduzi pela metade o carregamento do Lumen', 'Reduje a la mitad la carga de Lumen')]],
+    journey: [['project', 402, l('Co-built the shared component library', 'Construí com a Emily a biblioteca de componentes', 'Construí con Emily la biblioteca de componentes')], ['achievement', 120, l('Cut the Lumen loading time in half', 'Reduzi pela metade o carregamento do Lumen', 'Reduje a la mitad la carga de Lumen')]],
   }),
   person({
     id: 'priya', first: 'Priya', last: 'Raman', role: l('Product Manager', 'Gerente de Produto', 'Gerente de Producto'), mentor: true,

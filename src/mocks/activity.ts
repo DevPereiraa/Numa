@@ -6,7 +6,7 @@ import { l } from './catalog'
 /* ---------- Mood check-ins ---------- */
 
 const TEMPER: Record<string, MoodKey[]> = {
-  marina: ['focused', 'joyful', 'motivated', 'calm', 'tired', 'curious', 'anxious'],
+  emily: ['focused', 'joyful', 'motivated', 'calm', 'tired', 'curious', 'anxious'],
   theo: ['calm', 'focused', 'proud'], lucas: ['focused', 'joyful', 'tired'], priya: ['motivated', 'curious', 'anxious'],
   noah: ['curious', 'calm', 'anxious', 'joyful'], ines: ['calm', 'tired', 'proud'], kenji: ['calm', 'focused'],
   sofia: ['joyful', 'motivated', 'tired'], david: ['curious', 'joyful', 'calm'], yara: ['motivated', 'proud', 'focused'],
@@ -18,7 +18,7 @@ const TEMPER: Record<string, MoodKey[]> = {
 }
 const INFLUENCES: InfluenceKey[] = ['people', 'work', 'meetings', 'rest', 'health', 'home', 'learning', 'recognition', 'deadline']
 
-const MARINA_NOTES: Record<number, Localized> = {
+const EMILY_NOTES: Record<number, Localized> = {
   1: l('The prototype finally made sense to someone who had never seen it.', 'O protótipo finalmente fez sentido para alguém que nunca tinha visto.', 'El prototipo por fin tuvo sentido para alguien que nunca lo había visto.'),
   4: l('Two hours without notifications. I had forgotten what that felt like.', 'Duas horas sem notificações. Tinha esquecido como era.', 'Dos horas sin notificaciones. Había olvidado cómo era.'),
   9: l('Slept badly. I was short with Lucas and apologised.', 'Dormi mal. Fui seca com o Lucas e pedi desculpas.', 'Dormí mal. Fui cortante con Lucas y le pedí perdón.'),
@@ -29,8 +29,8 @@ const MARINA_NOTES: Record<number, Localized> = {
 export function seedMoods(): MoodEntry[] {
   return Object.entries(TEMPER).flatMap(([personId, temper]) => {
     const r = seeded(`mood-${personId}`)
-    const own = personId === 'marina'
-    const days = Array.from({ length: 34 }, (_, i) => i + 1).filter((d) => (own ? r() < 0.72 || MARINA_NOTES[d] : r() < 0.34 || d === 2 + Math.floor(r() * 3)))
+    const own = personId === 'emily'
+    const days = Array.from({ length: 34 }, (_, i) => i + 1).filter((d) => (own ? r() < 0.72 || EMILY_NOTES[d] : r() < 0.34 || d === 2 + Math.floor(r() * 3)))
     return days.map((d) => {
       const count = own ? 2 + Math.floor(r() * 2) : 1 + Math.floor(r() * 2)
       const feelings = [...temper]
@@ -44,7 +44,7 @@ export function seedMoods(): MoodEntry[] {
         id: `m-${personId}-${d}`, personId, date: daysAgo(d, 9 + Math.floor(r() * 8)), feelings,
         energy: level(), motivation: level(),
         influences: INFLUENCES.filter(() => r() < 0.2).slice(0, 3),
-        note: own ? MARINA_NOTES[d] : undefined,
+        note: own ? EMILY_NOTES[d] : undefined,
       }
     })
   })
@@ -57,11 +57,11 @@ const goal = (personId: string, horizon: Horizon, title: Localized, done = false
 })
 
 export const seedGoals = (): CareerGoal[] => [
-  goal('marina', 'short', l('Give one internal talk a quarter', 'Dar uma palestra interna por trimestre', 'Dar una charla interna por trimestre')),
-  goal('marina', 'short', l('Lead a full discovery from start to end', 'Conduzir uma descoberta do começo ao fim', 'Dirigir un descubrimiento de principio a fin'), true),
-  goal('marina', 'mid', l('Mentor two junior designers', 'Ser mentora de duas pessoas em início de carreira', 'Ser mentora de dos personas que empiezan')),
-  goal('marina', 'mid', l('Make motion part of my everyday work', 'Fazer do motion parte do meu dia a dia', 'Hacer del movimiento parte de mi día a día')),
-  goal('marina', 'long', l('Open a small school of craft and design', 'Abrir uma pequena escola de ofício e design', 'Abrir una pequeña escuela de oficio y diseño')),
+  goal('emily', 'short', l('Give one internal talk a quarter', 'Dar uma palestra interna por trimestre', 'Dar una charla interna por trimestre')),
+  goal('emily', 'short', l('Lead a full discovery from start to end', 'Conduzir uma descoberta do começo ao fim', 'Dirigir un descubrimiento de principio a fin'), true),
+  goal('emily', 'mid', l('Mentor two junior designers', 'Ser mentora de duas pessoas em início de carreira', 'Ser mentora de dos personas que empiezan')),
+  goal('emily', 'mid', l('Make motion part of my everyday work', 'Fazer do motion parte do meu dia a dia', 'Hacer del movimiento parte de mi día a día')),
+  goal('emily', 'long', l('Open a small school of craft and design', 'Abrir uma pequena escola de ofício e design', 'Abrir una pequeña escuela de oficio y diseño')),
   goal('theo', 'short', l('Hand over design reviews to the team', 'Passar as revisões de design para a equipe', 'Dejar las revisiones de diseño en manos del equipo')),
   goal('theo', 'long', l('Write a book about calm teams', 'Escrever um livro sobre equipes tranquilas', 'Escribir un libro sobre equipos tranquilos')),
   goal('lucas', 'short', l('Cover the component library with tests', 'Cobrir a biblioteca de componentes com testes', 'Cubrir la biblioteca de componentes con pruebas')),
@@ -103,7 +103,7 @@ const plan = (s: PlanSeed): Plan => ({
 })
 
 export const seedPlans = (): Plan[] => [
-  plan({ id: 'motion', personId: 'marina', by: 'marina', skillId: 'motion', due: 52, created: 95, updated: 6,
+  plan({ id: 'motion', personId: 'emily', by: 'emily', skillId: 'motion', due: 52, created: 95, updated: 6,
     title: l('Learn to explain with motion', 'Aprender a explicar com movimento', 'Aprender a explicar con movimiento'),
     description: l('Use animation to show how things relate, starting with the Aurora patient guide.', 'Usar animação para mostrar como as coisas se relacionam, começando pelo guia do paciente da Aurora.', 'Usar la animación para mostrar cómo se relacionan las cosas, empezando por la guía del paciente de Aurora.'),
     steps: [
@@ -114,7 +114,7 @@ export const seedPlans = (): Plan[] => [
       [l('Share what I learned with the design team', 'Compartilhar o que aprendi com a equipe de design', 'Compartir lo aprendido con el equipo de diseño')],
     ],
     feedback: [['theo', 5, l('The Aurora screen reads twice as fast now. Show Hana before you test.', 'A tela da Aurora ficou duas vezes mais rápida de entender. Mostre à Hana antes de testar.', 'La pantalla de Aurora se entiende el doble de rápido. Enséñasela a Hana antes de probar.')]] }),
-  plan({ id: 'voice', personId: 'marina', by: 'theo', skillId: 'publicSpeaking', due: 24, created: 70, updated: 15,
+  plan({ id: 'voice', personId: 'emily', by: 'theo', skillId: 'publicSpeaking', due: 24, created: 70, updated: 15,
     title: l('Get comfortable in front of a room', 'Ficar à vontade diante de uma plateia', 'Sentirme a gusto ante una sala'),
     description: l('Small rooms first, bigger rooms later. No slides on the first try.', 'Primeiro salas pequenas, depois as maiores. Sem slides na primeira tentativa.', 'Primero salas pequeñas, luego más grandes. Sin diapositivas la primera vez.'),
     steps: [[l('Tell a project story to the team', 'Contar a história de um projeto para a equipe', 'Contar la historia de un proyecto al equipo'), 55], [l('Present at the monthly gathering', 'Apresentar no encontro mensal', 'Presentar en el encuentro mensual'), 15], [l('Apply to one outside event', 'Me inscrever em um evento externo', 'Postularme a un evento externo')]] }),
@@ -155,7 +155,7 @@ export const seedPlans = (): Plan[] => [
     steps: [[l('Rewrite last quarter’s summary', 'Reescrever o resumo do último trimestre', 'Reescribir el resumen del último trimestre'), 52], [l('Ask three people what they remember', 'Perguntar a três pessoas do que elas lembram', 'Preguntar a tres personas qué recuerdan')]] }),
   plan({ id: 'proto', personId: 'beatriz', by: 'beatriz', skillId: 'prototyping', due: 58, created: 38, updated: 13,
     title: l('Bring something to touch', 'Levar algo para tocar', 'Llevar algo que se pueda tocar'), description: l('Use quick prototypes in interviews.', 'Usar protótipos rápidos nas entrevistas.', 'Usar prototipos rápidos en las entrevistas.'),
-    steps: [[l('Learn the basics with Marina', 'Aprender o básico com a Marina', 'Aprender lo básico con Marina'), 13], [l('Prototype the next interview guide', 'Prototipar o próximo roteiro de entrevista', 'Prototipar la próxima guía de entrevista')]] }),
+    steps: [[l('Learn the basics with Emily', 'Aprender o básico com a Emily', 'Aprender lo básico con Emily'), 13], [l('Prototype the next interview guide', 'Prototipar o próximo roteiro de entrevista', 'Prototipar la próxima guía de entrevista')]] }),
   plan({ id: 'data', personId: 'diego', by: 'ruth', skillId: 'analytics', due: 36, created: 62, updated: 30, status: 'paused',
     title: l('Read our hiring data', 'Ler nossos dados de contratação', 'Leer nuestros datos de contratación'), description: l('Know where good candidates give up.', 'Saber onde boas candidaturas desistem.', 'Saber dónde abandonan las buenas candidaturas.'),
     steps: [[l('Map the current steps', 'Mapear as etapas atuais', 'Mapear las etapas actuales'), 30], [l('Build a simple report with Elias', 'Montar um relatório simples com o Elias', 'Crear un informe sencillo con Elias')]] }),
@@ -170,27 +170,27 @@ export const seedPlans = (): Plan[] => [
 /* ---------- One-on-ones ---------- */
 
 export const seedMeetings = (): Meeting[] => [
-  { id: 'mt-1', title: l('Fortnightly catch-up', 'Bate-papo quinzenal', 'Puesta al día quincenal'), hostId: 'theo', participantIds: ['theo', 'marina'], date: daysAgo(-3, 14), completed: false,
+  { id: 'mt-1', title: l('Fortnightly catch-up', 'Bate-papo quinzenal', 'Puesta al día quincenal'), hostId: 'theo', participantIds: ['theo', 'emily'], date: daysAgo(-3, 14), completed: false,
     topics: [
       { id: 'a', text: l('Aurora: what did the patients say?', 'Aurora: o que os pacientes disseram?', 'Aurora: ¿qué dijeron los pacientes?'), done: false },
       { id: 'b', text: l('Mentoring someone next year', 'Ser mentora de alguém no ano que vem', 'Ser mentora de alguien el próximo año'), done: false },
       { id: 'c', text: l('How is the workload, honestly?', 'Como está a carga de trabalho, de verdade?', '¿Cómo va la carga de trabajo, de verdad?'), done: false },
     ], notes: [], nextSteps: [] },
-  { id: 'mt-2', title: l('After the big presentation', 'Depois da grande apresentação', 'Después de la gran presentación'), hostId: 'theo', participantIds: ['theo', 'marina'], date: daysAgo(12, 14), completed: true,
+  { id: 'mt-2', title: l('After the big presentation', 'Depois da grande apresentação', 'Después de la gran presentación'), hostId: 'theo', participantIds: ['theo', 'emily'], date: daysAgo(12, 14), completed: true,
     topics: [
       { id: 'a', text: l('How it felt to present', 'Como foi apresentar', 'Cómo fue presentar'), done: true },
       { id: 'b', text: l('Next step for the speaking plan', 'Próximo passo do plano de falar em público', 'Próximo paso del plan para hablar en público'), done: true },
     ],
     notes: [
-      { id: 'n1', authorId: 'marina', date: daysAgo(12, 15), visibility: 'shared', text: l('Nerves came before, not during. A smaller room for rehearsal helped.', 'O nervosismo veio antes, não durante. Ensaiar numa sala menor ajudou.', 'Los nervios llegaron antes, no durante. Ensayar en una sala pequeña ayudó.') },
+      { id: 'n1', authorId: 'emily', date: daysAgo(12, 15), visibility: 'shared', text: l('Nerves came before, not during. A smaller room for rehearsal helped.', 'O nervosismo veio antes, não durante. Ensaiar numa sala menor ajudou.', 'Los nervios llegaron antes, no durante. Ensayar en una sala pequeña ayudó.') },
       { id: 'n2', authorId: 'theo', date: daysAgo(12, 15), visibility: 'private', text: l('Remember to mention her to the conference team.', 'Lembrar de falar dela para a equipe da conferência.', 'Recordar hablar de ella con el equipo de la conferencia.') },
-      { id: 'n3', authorId: 'marina', date: daysAgo(12, 16), visibility: 'private', text: l('He noticed. I should ask for the bigger stage.', 'Ele reparou. Eu deveria pedir o palco maior.', 'Se dio cuenta. Debería pedir el escenario más grande.') },
+      { id: 'n3', authorId: 'emily', date: daysAgo(12, 16), visibility: 'private', text: l('He noticed. I should ask for the bigger stage.', 'Ele reparou. Eu deveria pedir o palco maior.', 'Se dio cuenta. Debería pedir el escenario más grande.') },
     ],
     nextSteps: [
       { id: 's1', text: l('Send three event suggestions', 'Enviar três sugestões de eventos', 'Enviar tres sugerencias de eventos'), ownerId: 'theo', done: true },
-      { id: 's2', text: l('Choose one event and apply', 'Escolher um evento e se inscrever', 'Elegir un evento y postularse'), ownerId: 'marina', done: false },
+      { id: 's2', text: l('Choose one event and apply', 'Escolher um evento e se inscrever', 'Elegir un evento y postularse'), ownerId: 'emily', done: false },
     ] },
-  { id: 'mt-3', title: l('Pairing on prototypes', 'Dupla de protótipos', 'Prototipos en pareja'), hostId: 'marina', participantIds: ['marina', 'beatriz'], date: daysAgo(-6, 10), completed: false,
+  { id: 'mt-3', title: l('Pairing on prototypes', 'Dupla de protótipos', 'Prototipos en pareja'), hostId: 'emily', participantIds: ['emily', 'beatriz'], date: daysAgo(-6, 10), completed: false,
     topics: [{ id: 'a', text: l('A prototype people can hold', 'Um protótipo que as pessoas possam segurar', 'Un prototipo que se pueda tener en la mano'), done: false }], notes: [], nextSteps: [] },
   { id: 'mt-4', title: l('Noah and the last mile', 'Noah e a reta final', 'Noah y el último tramo'), hostId: 'theo', participantIds: ['theo', 'noah'], date: daysAgo(-1, 11), completed: false,
     topics: [{ id: 'a', text: l('What is keeping the animation from shipping?', 'O que falta para publicar a animação?', '¿Qué falta para publicar la animación?'), done: false }], notes: [], nextSteps: [] },
@@ -212,16 +212,16 @@ const kudos = (id: number, fromId: string, toId: string, valueId: string, d: num
   id: `r-${id}`, fromId, toId, valueId, date: daysAgo(d, 11), message, cheers,
 })
 export const seedRecognitions = (): Recognition[] => [
-  kudos(1, 'beatriz', 'marina', 'together', 2, l('Marina stayed after hours to help me build my first prototype and never once touched my mouse.', 'A Marina ficou depois do horário me ajudando a montar meu primeiro protótipo e não pegou no meu mouse nem uma vez.', 'Marina se quedó después de hora ayudándome con mi primer prototipo y no tocó mi ratón ni una vez.'), ['hana', 'theo', 'zoe']),
-  kudos(2, 'theo', 'lucas', 'care', 4, l('For cutting the loading time in half and telling nobody until I noticed.', 'Por reduzir o carregamento pela metade e não contar a ninguém até eu perceber.', 'Por reducir la carga a la mitad y no decírselo a nadie hasta que lo noté.'), ['marina', 'priya']),
+  kudos(1, 'beatriz', 'emily', 'together', 2, l('Emily stayed after hours to help me build my first prototype and never once touched my mouse.', 'A Emily ficou depois do horário me ajudando a montar meu primeiro protótipo e não pegou no meu mouse nem uma vez.', 'Emily se quedó después de hora ayudándome con mi primer prototipo y no tocó mi ratón ni una vez.'), ['hana', 'theo', 'zoe']),
+  kudos(2, 'theo', 'lucas', 'care', 4, l('For cutting the loading time in half and telling nobody until I noticed.', 'Por reduzir o carregamento pela metade e não contar a ninguém até eu perceber.', 'Por reducir la carga a la mitad y no decírselo a nadie hasta que lo noté.'), ['emily', 'priya']),
   kudos(3, 'sofia', 'kenji', 'care', 7, l('His migration notes saved my Sunday. Literally, my whole Sunday.', 'As notas de migração dele salvaram meu domingo. Literalmente, o domingo inteiro.', 'Sus notas de migración salvaron mi domingo. Literalmente, el domingo entero.'), ['ines', 'david']),
-  kudos(4, 'mei', 'oliver', 'teach', 9, l('He crossed out 200 words of my report and explained every single one.', 'Ele riscou 200 palavras do meu relatório e explicou uma por uma.', 'Tachó 200 palabras de mi informe y me explicó cada una.'), ['camila', 'leila', 'marina']),
-  kudos(5, 'priya', 'yara', 'everyone', 12, l('Yara asked “who are we leaving out?” in the first meeting. It changed the project.', 'A Yara perguntou “quem estamos deixando de fora?” na primeira reunião. Isso mudou o projeto.', 'Yara preguntó “¿a quién estamos dejando fuera?” en la primera reunión. Cambió el proyecto.'), ['amara', 'samuel', 'marina', 'david']),
-  kudos(6, 'marina', 'noah', 'teach', 15, l('An entire afternoon teaching me easing curves with dance steps. I finally understood.', 'Uma tarde inteira me ensinando curvas de animação com passos de dança. Finalmente entendi.', 'Una tarde entera enseñándome curvas de animación con pasos de baile. Por fin lo entendí.'), ['theo', 'lucas']),
+  kudos(4, 'mei', 'oliver', 'teach', 9, l('He crossed out 200 words of my report and explained every single one.', 'Ele riscou 200 palavras do meu relatório e explicou uma por uma.', 'Tachó 200 palabras de mi informe y me explicó cada una.'), ['camila', 'leila', 'emily']),
+  kudos(5, 'priya', 'yara', 'everyone', 12, l('Yara asked “who are we leaving out?” in the first meeting. It changed the project.', 'A Yara perguntou “quem estamos deixando de fora?” na primeira reunião. Isso mudou o projeto.', 'Yara preguntó “¿a quién estamos dejando fuera?” en la primera reunión. Cambió el proyecto.'), ['amara', 'samuel', 'emily', 'david']),
+  kudos(6, 'emily', 'noah', 'teach', 15, l('An entire afternoon teaching me easing curves with dance steps. I finally understood.', 'Uma tarde inteira me ensinando curvas de animação com passos de dança. Finalmente entendi.', 'Una tarde entera enseñándome curvas de animación con pasos de baile. Por fin lo entendí.'), ['theo', 'lucas']),
   kudos(7, 'ruth', 'leila', 'candour', 18, l('She asked why we did the newsletter that way. Nobody knew. Now it is better.', 'Ela perguntou por que fazíamos a carta daquele jeito. Ninguém sabia. Agora está melhor.', 'Preguntó por qué hacíamos la carta así. Nadie lo sabía. Ahora es mejor.'), ['amara', 'tomas']),
   kudos(8, 'samuel', 'hana', 'candour', 23, l('For telling me my favourite idea did not survive a single interview.', 'Por me contar que minha ideia favorita não sobreviveu a uma única entrevista.', 'Por decirme que mi idea favorita no sobrevivió a una sola entrevista.'), ['clara', 'elias', 'beatriz']),
-  kudos(9, 'lucas', 'marina', 'candour', 28, l('She apologised before I even realised she had been short with me. That is rare.', 'Ela pediu desculpas antes de eu perceber que tinha sido seca comigo. Isso é raro.', 'Me pidió perdón antes de que yo notara que había sido cortante. Eso es raro.'), ['priya']),
-  kudos(10, 'camila', 'zoe', 'care', 34, l('Sixty stamps, each one with a story. The client framed them.', 'Sessenta selos, cada um com uma história. O cliente emoldurou.', 'Sesenta sellos, cada uno con una historia. El cliente los enmarcó.'), ['clara', 'marina']),
+  kudos(9, 'lucas', 'emily', 'candour', 28, l('She apologised before I even realised she had been short with me. That is rare.', 'Ela pediu desculpas antes de eu perceber que tinha sido seca comigo. Isso é raro.', 'Me pidió perdón antes de que yo notara que había sido cortante. Eso es raro.'), ['priya']),
+  kudos(10, 'camila', 'zoe', 'care', 34, l('Sixty stamps, each one with a story. The client framed them.', 'Sessenta selos, cada um com uma história. O cliente emoldurou.', 'Sesenta sellos, cada uno con una historia. El cliente los enmarcó.'), ['clara', 'emily']),
   kudos(11, 'amara', 'ruth', 'together', 41, l('She ran the whole office move and still remembered every birthday.', 'Ela cuidou da mudança inteira do escritório e ainda lembrou de todos os aniversários.', 'Llevó toda la mudanza de la oficina y aun así recordó cada cumpleaños.'), ['diego', 'samuel', 'tomas']),
   kudos(12, 'david', 'ines', 'together', 55, l('A year without a serious outage, and she says “we” every time.', 'Um ano sem nenhuma queda séria, e ela sempre diz “nós”.', 'Un año sin caídas graves, y siempre dice “nosotros”.'), ['sofia', 'kenji', 'yara']),
   kudos(13, 'elias', 'beatriz', 'teach', 63, l('I came for the numbers and she made me listen to the recordings. She was right.', 'Eu vim pelos números e ela me fez ouvir as gravações. Tinha razão.', 'Vine por los números y me hizo escuchar las grabaciones. Tenía razón.'), ['hana']),
@@ -234,12 +234,12 @@ const note = (id: string, personId: string, d: number, text: Localized, extra: P
   id: `nt-${id}`, personId, kind: 'note', date: daysAgo(d), text, tone: 'yellow', visibility: 'private', ...extra,
 })
 export const seedNotes = (): Note[] => [
-  note('1', 'marina', 3, l('Start with the ugliest version.', 'Comece pela versão mais feia.', 'Empieza por la versión más fea.'), { tone: 'sky', visibility: 'organization' }),
-  note('2', 'marina', 11, l('Ask before you solve.', 'Pergunte antes de resolver.', 'Pregunta antes de resolver.'), { tone: 'pink', visibility: 'organization' }),
-  note('3', 'marina', 19, l('Quiet is also progress.', 'Silêncio também é progresso.', 'El silencio también es avance.'), { tone: 'yellow', visibility: 'shared' }),
-  note('4', 'marina', 5, l('Call grandma about the blue thread.', 'Ligar para a vó sobre a linha azul.', 'Llamar a la abuela por el hilo azul.'), { tone: 'mint' }),
-  note('5', 'marina', 15, l('Before the talk I wrote my first sentence on my palm. I never looked at it. Knowing it was there was enough. Maybe confidence is just that: something small you carry and do not need to use.', 'Antes da apresentação escrevi a primeira frase na palma da mão. Nem olhei. Saber que estava ali bastou. Talvez confiança seja só isso: algo pequeno que a gente carrega e não precisa usar.', 'Antes de la charla escribí mi primera frase en la palma de la mano. No la miré. Saber que estaba ahí bastó. Quizá la confianza sea solo eso: algo pequeño que llevas y no necesitas usar.'), { kind: 'entry', tone: 'lilac', title: l('What I carried in my hand', 'O que levei na mão', 'Lo que llevé en la mano') }),
-  note('6', 'marina', 29, l('One of the patients said the app “spoke like a letter from the bank”. I keep repeating it to myself. Nobody wants a letter from the bank when they are scared.', 'Uma das pacientes disse que o app “falava como carta de banco”. Fico repetindo isso. Ninguém quer uma carta de banco quando está com medo.', 'Una paciente dijo que la app “hablaba como una carta del banco”. No dejo de repetírmelo. Nadie quiere una carta del banco cuando tiene miedo.'), { kind: 'entry', tone: 'sky', visibility: 'shared', title: l('A letter from the bank', 'Carta de banco', 'Una carta del banco') }),
+  note('1', 'emily', 3, l('Start with the ugliest version.', 'Comece pela versão mais feia.', 'Empieza por la versión más fea.'), { tone: 'sky', visibility: 'organization' }),
+  note('2', 'emily', 11, l('Ask before you solve.', 'Pergunte antes de resolver.', 'Pregunta antes de resolver.'), { tone: 'pink', visibility: 'organization' }),
+  note('3', 'emily', 19, l('Quiet is also progress.', 'Silêncio também é progresso.', 'El silencio también es avance.'), { tone: 'yellow', visibility: 'shared' }),
+  note('4', 'emily', 5, l('Call grandma about the blue thread.', 'Ligar para a vó sobre a linha azul.', 'Llamar a la abuela por el hilo azul.'), { tone: 'mint' }),
+  note('5', 'emily', 15, l('Before the talk I wrote my first sentence on my palm. I never looked at it. Knowing it was there was enough. Maybe confidence is just that: something small you carry and do not need to use.', 'Antes da apresentação escrevi a primeira frase na palma da mão. Nem olhei. Saber que estava ali bastou. Talvez confiança seja só isso: algo pequeno que a gente carrega e não precisa usar.', 'Antes de la charla escribí mi primera frase en la palma de la mano. No la miré. Saber que estaba ahí bastó. Quizá la confianza sea solo eso: algo pequeño que llevas y no necesitas usar.'), { kind: 'entry', tone: 'lilac', title: l('What I carried in my hand', 'O que levei na mão', 'Lo que llevé en la mano') }),
+  note('6', 'emily', 29, l('One of the patients said the app “spoke like a letter from the bank”. I keep repeating it to myself. Nobody wants a letter from the bank when they are scared.', 'Uma das pacientes disse que o app “falava como carta de banco”. Fico repetindo isso. Ninguém quer uma carta de banco quando está com medo.', 'Una paciente dijo que la app “hablaba como una carta del banco”. No dejo de repetírmelo. Nadie quiere una carta del banco cuando tiene miedo.'), { kind: 'entry', tone: 'sky', visibility: 'shared', title: l('A letter from the bank', 'Carta de banco', 'Una carta del banco') }),
   note('7', 'theo', 8, l('Leave the room sooner.', 'Sair da sala mais cedo.', 'Salir antes de la sala.'), { tone: 'sky', visibility: 'organization' }),
   note('8', 'theo', 14, l('Ask Noah about the stage, not the software.', 'Perguntar ao Noah sobre o palco, não sobre o software.', 'Preguntar a Noah por el escenario, no por el software.'), { tone: 'yellow' }),
   note('9', 'amara', 6, l('Tuesday door is open.', 'Terça a porta está aberta.', 'El martes la puerta está abierta.'), { tone: 'mint', visibility: 'organization' }),

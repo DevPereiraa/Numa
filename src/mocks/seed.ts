@@ -4,7 +4,7 @@ import { l } from './catalog'
 import { peopleA } from './people-a'
 import { peopleB } from './people-b'
 
-export const DB_VERSION = 2
+export const DB_VERSION = 3
 
 const teams = (): Team[] => [
   { id: 'canvas', name: 'Canvas', leadId: 'theo', tone: 'lilac', purpose: l('We shape the products people touch every day.', 'Damos forma aos produtos que as pessoas usam todos os dias.', 'Damos forma a los productos que la gente usa cada día.'),
@@ -81,7 +81,7 @@ export function createSeed(): Database {
       { id: 'c3', name: l('To tell our story', 'Para contar nossa história', 'Para contar nuestra historia'), skillIds: ['brandStrategy', 'storytelling', 'copywriting', 'visualIdentity', 'publicSpeaking'], createdBy: 'camila' },
     ],
     groups: [
-      { id: 'gr1', name: l('Clay & coffee', 'Argila & café', 'Arcilla y café'), description: l('Ceramics on the first Saturday of the month. Crooked bowls welcome.', 'Cerâmica no primeiro sábado do mês. Tigelas tortas são bem-vindas.', 'Cerámica el primer sábado del mes. Los cuencos torcidos son bienvenidos.'), tone: 'peach', members: ['marina', 'theo', 'camila', 'zoe', 'clara', 'tomas'] },
+      { id: 'gr1', name: l('Clay & coffee', 'Argila & café', 'Arcilla y café'), description: l('Ceramics on the first Saturday of the month. Crooked bowls welcome.', 'Cerâmica no primeiro sábado do mês. Tigelas tortas são bem-vindas.', 'Cerámica el primer sábado del mes. Los cuencos torcidos son bienvenidos.'), tone: 'peach', members: ['emily', 'theo', 'camila', 'zoe', 'clara', 'tomas'] },
       { id: 'gr2', name: l('Slow runners', 'Corredores sem pressa', 'Corredores sin prisa'), description: l('Nobody gets left behind. Podcasts allowed.', 'Ninguém fica para trás. Pode ouvir podcast.', 'Nadie se queda atrás. Se permiten pódcast.'), tone: 'mint', members: ['ines', 'priya', 'elias', 'samuel', 'rafael'] },
       { id: 'gr3', name: l('One film a month', 'Um filme por mês', 'Una película al mes'), description: l('We watch apart and argue together.', 'Assistimos separados e discutimos juntos.', 'La vemos por separado y la discutimos en grupo.'), tone: 'lilac', members: ['noah', 'camila', 'diego', 'ruth', 'mei'] },
       { id: 'gr4', name: l('The studio band', 'A banda do estúdio', 'La banda del estudio'), description: l('Bass, a choir that cannot sing, one very patient drummer.', 'Baixo, um coral que não canta e uma pessoa muito paciente na bateria.', 'Un bajo, un coro que no sabe cantar y una persona muy paciente a la batería.'), tone: 'sky', members: ['lucas', 'beatriz', 'noah', 'sofia', 'leila'] },

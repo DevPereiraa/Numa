@@ -15,7 +15,7 @@ React 19, TypeScript, Vite, React Router, Recharts, date-fns, Lucide. There is n
 
 ## What to try
 
-- **Demo profiles** (avatar, top right): Marina and Lucas are employees, Theo leads a team, Amara leads People & Culture. Managers can switch between the Employee and People & Culture experiences.
+- **Demo profiles** (avatar, top right): Emily and Lucas are employees, Theo leads a team, Amara leads People & Culture. Managers can switch between the Employee and People & Culture experiences.
 - **Preview as** on My Profile shows what a teammate, anyone or your manager would see.
 - **Settings → Account → Restore demo data** goes back to the original content.
 
