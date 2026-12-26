@@ -11,6 +11,10 @@ const byName = new Map(Object.entries(files).map(([path, url]) => [path.split('/
 /** A photo the person uploaded always wins over the stock one. */
 export const portrait = (person: Pick<Person, 'id' | 'photo'>, crop: Crop) => person.photo ?? byName.get(crop === 'full' ? person.id : `${person.id}-${crop}`)
 
+/** Head-to-toe cut-outs: the header shows them whole, without fading the edges. */
+const WHOLE = new Set(['marina'])
+export const isWholeFigure = (person: Pick<Person, 'id' | 'photo'>) => !person.photo && WHOLE.has(person.id)
+
 /** Reads an image chosen by the user and shrinks it so it fits in local storage. */
 export async function resizeImage(file: File, max = 640): Promise<string> {
   const bitmap = await createImageBitmap(file)

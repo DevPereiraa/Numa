@@ -36,4 +36,4 @@ Each profile section is Private, Shared (team and manager), Organization or Mana
 
 ## Portraits
 
-Stock photos from Unsplash, cut out and cropped. Each person has three files in `src/assets/portraits`: `<id>.webp` (figure for the profile header), `<id>-bust.webp` (cards) and `<id>-face.webp` (avatars). Sources are listed in [CREDITS.md](src/assets/portraits/CREDITS.md). The people pictured are not related to the fictional profiles.
+Stock photos, mostly from Unsplash, cut out and cropped. Each person has three files in `src/assets/portraits`: `<id>.webp` (figure for the profile header), `<id>-bust.webp` (cards) and `<id>-face.webp` (avatars). Sources are listed in [CREDITS.md](src/assets/portraits/CREDITS.md). The people pictured are not related to the fictional profiles.

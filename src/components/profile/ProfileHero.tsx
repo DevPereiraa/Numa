@@ -11,7 +11,7 @@ import { CATEGORY_TONE, DEPARTMENTS, SKILLS } from '@/mocks/catalog'
 import { entriesOf, moodSummary } from '@/services/mood'
 import type { Person, SectionKey, Visibility } from '@/types'
 import { uid } from '@/utils/id'
-import { portrait } from '@/utils/photos'
+import { isWholeFigure, portrait } from '@/utils/photos'
 import type { ProfileEditor } from './ProfileView'
 
 interface Props { person: Person; own: boolean; see: (s: SectionKey) => boolean; seesNote: (v: Visibility) => boolean; edit: (e: ProfileEditor) => void }
@@ -32,7 +32,7 @@ export function ProfileHero({ person, own, see, seesNote, edit }: Props) {
   return (
     <div className="hero" style={{ '--len': longest } as CSSProperties}>
       <h1 className="hero__name"><span>{person.first}</span> <span>{person.last}</span></h1>
-      <div className="hero__figure">{photo && <img src={photo} alt={fullName(person)} className={person.photo ? 'hero__photo' : 'hero__cutout'} />}</div>
+      <div className="hero__figure">{photo && <img src={photo} alt={fullName(person)} className={person.photo ? 'hero__photo' : `hero__cutout ${isWholeFigure(person) ? 'hero__cutout--whole' : ''}`} />}</div>
       <span className="hero__role">{tx(person.role)}</span>
       {stickies.length > 0 && <ul className="hero__stickies">{stickies.map((n) => <li key={n.id} className={`sticky tone-${n.tone}`}>{tx(n.text)}</li>)}</ul>}
 

@@ -1,6 +1,6 @@
 # Photo sources
 
-Stock photos from Unsplash, used under the [Unsplash License](https://unsplash.com/license). Backgrounds were removed and the images cropped. The people pictured are models: they have no link to the fictional names, roles or texts in this demo.
+Unless noted below, stock photos from Unsplash, used under the [Unsplash License](https://unsplash.com/license). Backgrounds were removed and the images cropped. The people pictured are models: they have no link to the fictional names, roles or texts in this demo.
 
 | Person in the demo | Source |
 | --- | --- |
@@ -16,7 +16,7 @@ Stock photos from Unsplash, used under the [Unsplash License](https://unsplash.c
 | kenji | https://images.unsplash.com/photo-1540569014015-19a7be504e3a |
 | leila | https://images.unsplash.com/photo-1554727242-741c14fa561c |
 | lucas | https://images.unsplash.com/photo-1566492031773-4f4e44671857 |
-| marina | https://images.unsplash.com/photo-1580489944761-15a19d654956 |
+| marina | Supplied by the project owner (not from Unsplash) |
 | mei | https://images.unsplash.com/photo-1548142813-c348350df52b |
 | noah | https://images.unsplash.com/photo-1601576084861-5de423553c0f |
 | oliver | https://images.unsplash.com/photo-1599566150163-29194dcaad36 |
