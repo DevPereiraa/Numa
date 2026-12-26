@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/numa.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Numa helps companies know, grow and value the people behind the job titles." />
+    <title>Numa</title>
+    <script>
+      // Sets the theme before the first paint: saved choice, then device, then light.
+      try {
+        var saved = JSON.parse(localStorage.getItem('numa:preferences') || '{}')
+        var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = saved.theme || (dark ? 'dark' : 'light')
+        if (saved.lang) document.documentElement.lang = saved.lang === 'pt' ? 'pt-BR' : saved.lang
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

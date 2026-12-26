@@ -1,0 +1,83 @@
+/* ---------- Tokens shared by both themes ---------- */
+:root {
+  --font: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --hand: 'Shadows Into Light Two', 'Segoe Print', cursive;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.6rem;
+  --text-2xl: 2.2rem;
+  --text-display: clamp(2.6rem, 6.2vw, 5.6rem);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --r-sm: 12px; --r-md: 20px; --r-lg: 30px; --r-xl: 40px; --r-full: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 160ms var(--ease);
+  --slow: 520ms var(--ease);
+
+  /* ink used on top of any pastel, in both themes */
+  --on-tone: #17141c;
+  --on-tone-2: rgb(23 20 28 / 0.72);
+}
+
+/* ---------- Light ---------- */
+:root, [data-theme='light'] {
+  color-scheme: light;
+  --canvas: #efeff0;
+  --card: #ffffff;
+  --panel: #e7e6e9;
+  --panel-edge: rgb(255 255 255 / 0.85);
+  --field: #f5f4f6;
+  --ink: #121016;
+  --ink-2: #56525f;
+  --ink-3: #6f6b78;
+  --line: rgb(18 16 22 / 0.1);
+  --line-strong: rgb(18 16 22 / 0.45);
+  --solid: #121016;
+  --on-solid: #ffffff;
+  --shadow: 0 1px 2px rgb(30 20 50 / 0.04), 0 14px 34px -18px rgb(30 20 50 / 0.18);
+  --shadow-pop: 0 24px 60px -18px rgb(30 20 50 / 0.36);
+  --scrim: rgb(40 28 60 / 0.42);
+
+  --lilac: #cbb8f8; --sky: #a9def5; --pink: #f9c0d8; --yellow: #f1f29a; --mint: #b5efd6; --peach: #fbd1a8;
+  --bubble-core: #ffffff;
+
+  --chart-1: #7e57d1; --chart-2: #1b93b8; --chart-3: #d4558a; --chart-4: #a98200; --chart-5: #1f9e77;
+  --good: #1a7a55; --warn: #a2470b; --danger: #b3263f;
+
+  --stage-personal: #cdb0f0; --stage-people: #a8d6ec; --stage-management: #a9dcc4; --stage-workspace: #f2bdd2;
+}
+
+/* ---------- Dark: its own surfaces and calmer pastels ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #17151c;
+  --card: #221f29;
+  --panel: #1d1a23;
+  --panel-edge: rgb(255 255 255 / 0.06);
+  --field: #2c2835;
+  --ink: #f4f1f8;
+  --ink-2: #bdb7c8;
+  --ink-3: #9c96a8;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.42);
+  --solid: #f4f1f8;
+  --on-solid: #17141c;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -22px rgb(0 0 0 / 0.7);
+  --shadow-pop: 0 28px 70px -16px rgb(0 0 0 / 0.8);
+  --scrim: rgb(6 4 10 / 0.66);
+
+  --lilac: #b39de6; --sky: #8cc6e0; --pink: #e3a0bd; --yellow: #dcdc82; --mint: #93d3b8; --peach: #e6b485;
+  --bubble-core: #f7f2ff;
+
+  --chart-1: #9a74f0; --chart-2: #1f9dbd; --chart-3: #d8628f; --chart-4: #a98a00; --chart-5: #1fa887;
+  --good: #7fd6ad; --warn: #f0b27a; --danger: #ff9aa9;
+
+  --stage-personal: #3a2c55; --stage-people: #1f3d4d; --stage-management: #20443a; --stage-workspace: #4d2b3d;
+}
+
+.tone-lilac { --tone: var(--lilac); } .tone-sky { --tone: var(--sky); } .tone-pink { --tone: var(--pink); }
+.tone-yellow { --tone: var(--yellow); } .tone-mint { --tone: var(--mint); } .tone-peach { --tone: var(--peach); }
