@@ -1,24 +1,23 @@
 .preview-bar { position: relative; z-index: 6; display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 14px; min-height: 50px; }
 .preview-bar:has(> a) { justify-content: flex-start; }
 
-.hero { position: relative; display: grid; grid-template-columns: minmax(260px, 300px) minmax(0, 1fr) minmax(290px, 330px); gap: 0 32px; padding-top: calc(var(--name) + 56px); --name: min(13cqw, 76cqw / var(--len)); margin-bottom: 72px; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(260px, 300px) minmax(0, 1fr) minmax(290px, 330px); gap: 0 32px; padding-top: calc(var(--name) + 56px); --name: min(13cqw, 76cqw / var(--len)); --figure: clamp(560px, 47cqw, 860px); margin-bottom: 72px; }
 /* sizes inside the hero follow the width of the profile, not the window */
 .profile { container-type: inline-size; }
-.hero__name { position: absolute; inset: 24px 0 auto; display: flex; justify-content: space-between; font-size: var(--name); font-weight: 450; letter-spacing: -0.065em; line-height: 1; margin-inline: -0.05em; white-space: nowrap; }
-.hero__figure { position: absolute; z-index: 1; left: 50%; top: -40px; translate: -50% 0; width: min(50cqw, 690px); pointer-events: none; }
-.hero__figure svg { display: block; width: 100%; height: auto; }
-.hero__cutout { display: block; width: 100%; aspect-ratio: 720 / 880; object-fit: contain; object-position: bottom; }
-.hero__photo { display: block; width: 62%; margin: 70px auto 0; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 48% 48% 44% 44% / 40% 40% 34% 34%; box-shadow: 0 40px 60px -40px rgb(20 10 40 / 0.6); }
+.hero__name { position: absolute; inset: 24px 0 auto; display: flex; justify-content: space-between; font-size: var(--name); font-weight: 450; letter-spacing: -0.065em; line-height: 1; margin-left: -0.05em; padding-right: 0.03em; white-space: nowrap; }
+.hero__figure { position: absolute; z-index: 1; left: 50%; top: -40px; translate: -50% 0; height: var(--figure); display: flex; justify-content: center; pointer-events: none; }
+.hero__cutout { flex: none; height: 100%; width: auto; max-width: min(52cqw, 1.08 * var(--figure)); object-fit: cover; object-position: top; mask: linear-gradient(#000 78%, transparent 98%), linear-gradient(90deg, transparent, #000 5% 95%, transparent); mask-composite: intersect; mask-repeat: no-repeat; clip-path: inset(0 0 3px); }
+.hero__photo { height: 84%; margin-top: 70px; aspect-ratio: 4 / 5; width: auto; object-fit: cover; border-radius: 48% 48% 44% 44% / 40% 40% 34% 34%; box-shadow: 0 40px 60px -40px rgb(20 10 40 / 0.6); }
 .hero__role { position: absolute; z-index: 3; right: 0; top: 6px; padding: 8px 16px; border-radius: 13px; background: var(--card); box-shadow: var(--shadow); font-size: var(--text-sm); }
 .hero__stickies { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .hero__stickies .sticky { position: absolute; pointer-events: auto; }
 .hero__stickies .sticky:nth-child(1) { left: 21cqw; top: calc(var(--name) * 0.86 + 24px); rotate: -11deg; }
-.hero__stickies .sticky:nth-child(2) { right: 22cqw; top: -46px; rotate: 11deg; }
+.hero__stickies .sticky:nth-child(2) { right: 21cqw; top: calc(var(--name) * 0.92 + 24px); rotate: 11deg; }
 .hero__stickies .sticky:nth-child(3) { right: 1cqw; top: calc(var(--name) * 0.8 + 24px); rotate: -4deg; }
 .hero__left { position: relative; z-index: 4; display: grid; gap: 26px; align-content: space-between; }
 .hero__id { display: grid; gap: 12px; justify-items: start; }
 .hero__headline { font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
-.hero__center { position: relative; z-index: 2; align-self: end; margin-top: calc(min(50cqw, 690px) * 1.222 - var(--name) - 150px); display: grid; justify-items: center; gap: 22px; }
+.hero__center { position: relative; z-index: 2; align-self: end; margin-top: calc(var(--figure) - var(--name) - 170px); display: grid; justify-items: center; gap: 22px; }
 .hero__center .bubbles { max-width: 620px !important; }
 .hero__caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; text-align: center; max-width: 520px; }
 .hero__right { position: relative; z-index: 4; align-self: end; display: grid; gap: 28px; padding: 22px; margin-top: 96px; }
@@ -92,16 +91,15 @@
 
 @container (max-width: 1130px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(290px, 330px); }
-  .hero__figure { width: 58cqw; }
   .hero__left { padding-right: 20px; grid-row: 1; } .hero__center { grid-column: 1 / -1; grid-row: 2; margin-top: 40px; } .hero__right { align-self: start; margin-top: calc(var(--name) + 20px); }
-  .hero__id { max-width: 240px; margin-top: 20px; } .hero__left .composer { max-width: 300px; } .hero__left { min-height: calc(58cqw * 1.2 - var(--name)); }
+  .hero__id { max-width: 240px; margin-top: 20px; } .hero__left .composer { max-width: 300px; } .hero__left { min-height: calc(var(--figure) - var(--name)); }
 }
 @media (max-width: 900px) {
   .preview-bar { justify-content: flex-start; flex-wrap: wrap; margin-bottom: 6px; } .preview-bar .tabs { width: 100%; }
-  .hero { display: flex; flex-direction: column; padding-top: 8px; gap: 24px; margin-bottom: 44px; --name: min(25cqw, 150cqw / var(--len)); }
+  .hero { display: flex; flex-direction: column; padding-top: 8px; gap: 24px; margin-bottom: 44px; --name: min(25cqw, 150cqw / var(--len)); --figure: min(118cqw, 520px); } .hero__cutout { max-width: 100cqw; }
   .hero__name { position: relative; inset: auto; flex-direction: column; line-height: 0.86; order: 0; } .hero__name span:last-child { align-self: flex-end; position: relative; }
-  .hero__figure { position: relative; left: auto; top: auto; translate: none; width: min(92cqw, 460px); margin: calc(var(--name) * -0.95) auto -34px; order: 1; }
-  .hero__role { right: auto; left: 0; top: calc(var(--name) * 0.95 + 18px); }
+  .hero__figure { position: relative; left: auto; top: auto; translate: none; width: 100%; margin: calc(var(--name) * -0.95) auto -34px; order: 1; }
+  .hero__role { position: relative; inset: auto; order: 1; align-self: center; margin: -34px 0 -10px; }
   .hero__left { order: 2; min-height: 0; padding: 0; gap: 24px; } .hero__id, .hero__left .composer { max-width: none; margin: 0; } .hero__id { justify-items: center; text-align: center; } .hero__id .row { justify-content: center; }
   .hero__center { order: 3; margin: 0; } .hero__right { order: 4; margin: 0; align-self: stretch; }
   .hero__stickies { position: static; order: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; } .hero__stickies .sticky { position: relative; inset: auto !important; width: calc(33.33% - 8px); min-width: 96px; min-height: 108px; padding: 12px 8px; font-size: 0.95rem; }

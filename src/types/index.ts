@@ -49,23 +49,6 @@ export interface VoiceIntro {
   transcript: Text
 }
 
-export type HairStyle =
-  | 'bun' | 'long' | 'bob' | 'crop' | 'curls' | 'buzz' | 'fringe' | 'scarf' | 'bald' | 'locs' | 'quiff' | 'waves'
-export interface Look {
-  skin: number
-  hair: HairStyle
-  hairColor: string
-  top: 'shirt' | 'tee' | 'turtle' | 'blazer'
-  topColor: string
-  glasses?: 'round' | 'square'
-  beard?: 'stubble' | 'full'
-  freckles?: boolean
-  earrings?: boolean
-  lips?: string
-  scarfColor?: string
-  tone: Tone
-}
-
 export interface Person {
   id: string
   first: string
@@ -90,7 +73,8 @@ export interface Person {
   need: NeedItem[]
   interests: string[]
   mentor: boolean
-  look: Look
+  /** pastel behind the photo */
+  tone: Tone
   photo?: string
   voice?: VoiceIntro
   journey: JourneyEvent[]

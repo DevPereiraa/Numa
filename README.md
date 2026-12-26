@@ -36,4 +36,4 @@ Each profile section is Private, Shared (team and manager), Organization or Mana
 
 ## Portraits
 
-People are drawn by a parametric SVG component. To use photography, add `<person id>.png` (or jpg, webp) to `src/assets/portraits`, for example `marina.png`. Transparent cut-outs look best in the profile header.
+Stock photos from Unsplash, cut out and cropped. Each person has three files in `src/assets/portraits`: `<id>.webp` (figure for the profile header), `<id>-bust.webp` (cards) and `<id>-face.webp` (avatars). Sources are listed in [CREDITS.md](src/assets/portraits/CREDITS.md). The people pictured are not related to the fictional profiles.

@@ -1,11 +1,15 @@
+import type { Person } from '@/types'
+
 /**
- * Optional photography: drop `<person id>.png|jpg|webp` into src/assets/portraits
- * and it replaces that person's illustrated portrait. Cut-outs with a transparent
- * background work best in the profile header.
+ * Stock photography, cut out so it sits on the pastel tones. Each person has three crops in
+ * src/assets/portraits: `<id>.webp` (whole figure), `<id>-bust.webp` and `<id>-face.webp`.
  */
-const files = import.meta.glob<string>('../assets/portraits/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default', query: '?url' })
-const byId = new Map(Object.entries(files).map(([path, url]) => [path.split('/').pop()!.replace(/\.\w+$/, ''), url]))
-export const portraitFile = (id: string) => byId.get(id)
+type Crop = 'full' | 'bust' | 'face'
+const files = import.meta.glob<string>('../assets/portraits/*.webp', { eager: true, import: 'default', query: '?url' })
+const byName = new Map(Object.entries(files).map(([path, url]) => [path.split('/').pop()!.replace('.webp', ''), url]))
+
+/** A photo the person uploaded always wins over the stock one. */
+export const portrait = (person: Pick<Person, 'id' | 'photo'>, crop: Crop) => person.photo ?? byName.get(crop === 'full' ? person.id : `${person.id}-${crop}`)
 
 /** Reads an image chosen by the user and shrinks it so it fits in local storage. */
 export async function resizeImage(file: File, max = 640): Promise<string> {

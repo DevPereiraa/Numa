@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { createSeed, DB_VERSION, DEFAULT_SETTINGS } from '@/mocks/seed'
 import { audienceFor, canSeeSection, manages } from '@/services/privacy'
 import { clearDemoData, KEYS, read, write } from '@/services/storage'
-import type { Audience, Database, Mode, Person, SectionKey, UserSettings } from '@/types'
+import type { Audience, Database, Mode, Person, SectionKey, Tone, UserSettings } from '@/types'
 import { useToast } from './ToastContext'
 import { useI18n } from '@/hooks/useI18n'
 
@@ -29,7 +29,11 @@ const Ctx = createContext<Data | null>(null)
 
 const loadDb = (): Database => {
   const saved = read<Database>(KEYS.db)
-  return saved?.version === DB_VERSION && Array.isArray(saved.people) ? saved : createSeed()
+  if (!Array.isArray(saved?.people)) return createSeed()
+  if (saved.version === DB_VERSION) return saved
+  // v1 described an illustrated portrait; only its colour is still used. Keep everything else the user changed.
+  if (saved.version === 1) return { ...saved, version: DB_VERSION, people: saved.people.map((p) => ({ ...p, tone: p.tone ?? (p as unknown as { look?: { tone: Tone } }).look?.tone ?? 'lilac' })) }
+  return createSeed()
 }
 
 export function DataProvider({ children }: { children: ReactNode }) {

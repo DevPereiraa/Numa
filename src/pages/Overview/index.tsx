@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { differenceInDays, parseISO } from 'date-fns'
 import { Link } from 'react-router-dom'
 import { CheckIn } from '@/components/mood/CheckIn'
-import { Portrait } from '@/components/portrait/Portrait'
+import { portrait } from '@/utils/photos'
 import { KudosCard } from '@/components/teams/KudosCard'
 import { Avatar, AvatarStack, Card, CheckItem, fullName, PersonLine, SectionHead, StepsBar } from '@/components/ui'
 import { useData } from '@/contexts/DataContext'
@@ -54,7 +54,7 @@ export default function Overview() {
           <span className="small muted">{t.overview.yourPlan}</span>
           {plan && step ? <><h2>{tx(plan.title)}</h2><StepsBar done={plan.steps.filter((s) => s.done).length} total={plan.steps.length} label={fill(t.plan.progress, { done: plan.steps.filter((s) => s.done).length, total: plan.steps.length })} /><CheckItem checked={false} onChange={() => update((d) => toggleStep(d, plan, step.id))}><span className="sr">{t.overview.markStep}: </span>{tx(step.text)}</CheckItem></> : <><p>{t.overview.noPlan}</p><Link className="link small" to="/development">{t.development.newPlan}</Link></>}
         </Card>
-        {meet && <Link to={`/people/${meet.id}`} className={`meet c5 tone-${meet.look.tone}`}><div><span className="small">{t.overview.meet}</span><h2>{fullName(meet)}</h2><p>{can(meet, 'intro') ? tx(meet.headline) : tx(meet.role)}</p>{can(meet, 'skills') && <span className="small">{meet.skills.slice(0, 2).map((s) => skill(s.id)).join(' · ')}</span>}</div>{meet.photo ? <img src={meet.photo} alt="" /> : <Portrait look={meet.look} crop="bust" />}</Link>}
+        {meet && <Link to={`/people/${meet.id}`} className={`meet c5 tone-${meet.tone}`}><div><span className="small">{t.overview.meet}</span><h2>{fullName(meet)}</h2><p>{can(meet, 'intro') ? tx(meet.headline) : tx(meet.role)}</p>{can(meet, 'skills') && <span className="small">{meet.skills.slice(0, 2).map((s) => skill(s.id)).join(' · ')}</span>}</div><img src={portrait(meet, 'bust')} alt="" /></Link>}
         <Card look="panel" className="c3 stack"><span className="small muted">{t.overview.teamToday}</span><AvatarStack people={team} size={46} max={5} /><ul className="stack">{team.slice(0, 4).map((p) => <li key={p.id} className="row small"><i className={`dot dot--${p.availability}`} /><Link to={`/people/${p.id}`} className="link">{p.first}</Link><span className="muted">{t.availability[p.availability]}</span></li>)}</ul></Card>
       </div>
       <section className="block"><SectionHead title={t.overview.kudos}><Link className="link small" to="/recognition">{t.overview.readWall}</Link></SectionHead><div className="kudos-row">{kudos.map((k) => <KudosCard key={k.id} item={k} />)}</div></section>

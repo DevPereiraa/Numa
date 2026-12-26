@@ -19,5 +19,5 @@ export const DataTable = ({ caption, head, rows }: { caption: string; head: stri
 
 export const BarList = ({ items, max, color }: { items: { key: string; label: string; value: number; text?: string }[]; max?: number; color?: string }) => {
   const top = max ?? Math.max(...items.map((i) => i.value), 1)
-  return <ul className="bars">{items.map((i) => <li key={i.key}><span>{i.label}</span><span className="bars__track"><i style={{ width: `${(i.value / top) * 100}%`, ['--bar' as string]: color }} /></span><b>{i.text ?? i.value}</b></li>)}</ul>
+  return <ul className="bars">{items.map((i) => <li key={i.key}><span>{i.label}</span><span className="bars__track">{i.value > 0 && <i style={{ width: `${(i.value / top) * 100}%`, ["--bar" as string]: color }} />}</span><b>{i.text ?? i.value}</b></li>)}</ul>
 }

@@ -4,7 +4,7 @@ import { l } from './catalog'
 import { peopleA } from './people-a'
 import { peopleB } from './people-b'
 
-export const DB_VERSION = 1
+export const DB_VERSION = 2
 
 const teams = (): Team[] => [
   { id: 'canvas', name: 'Canvas', leadId: 'theo', tone: 'lilac', purpose: l('We shape the products people touch every day.', 'Damos forma aos produtos que as pessoas usam todos os dias.', 'Damos forma a los productos que la gente usa cada día.'),

@@ -1,17 +1,16 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Portrait } from '@/components/portrait/Portrait'
 import { useI18n } from '@/hooks/useI18n'
-import { portraitFile } from '@/utils/photos'
+import { portrait } from '@/utils/photos'
 import type { Person } from '@/types'
 
 export const fullName = (p: Person) => `${p.first} ${p.last}`
 
 export function Avatar({ person, size = 44, label }: { person: Person; size?: number; label?: boolean }) {
-  const photo = person.photo ?? portraitFile(person.id)
+  const photo = portrait(person, size > 90 ? 'bust' : 'face')
   return (
-    <span className={`avatar tone-${person.look.tone}`} style={{ '--size': `${size}px` } as CSSProperties} title={label ? fullName(person) : undefined}>
-      {photo ? <img src={photo} alt={label ? fullName(person) : ''} /> : <Portrait look={person.look} title={label ? fullName(person) : undefined} />}
+    <span className={`avatar tone-${person.tone}`} style={{ '--size': `${size}px` } as CSSProperties} title={label ? fullName(person) : undefined}>
+      {photo && <img src={photo} alt={label ? fullName(person) : ''} />}
     </span>
   )
 }

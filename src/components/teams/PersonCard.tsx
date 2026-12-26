@@ -1,20 +1,19 @@
 import { Link } from 'react-router-dom'
-import { Portrait } from '@/components/portrait/Portrait'
 import { fullName } from '@/components/ui'
 import { useData } from '@/contexts/DataContext'
 import { useI18n } from '@/hooks/useI18n'
 import { DEPARTMENTS } from '@/mocks/catalog'
 import type { Person } from '@/types'
-import { portraitFile } from '@/utils/photos'
+import { portrait } from '@/utils/photos'
 
 export function PersonCard({ person }: { person: Person }) {
   const { t, tx, skill, value, city } = useI18n()
   const { can, me } = useData()
-  const photo = person.photo ?? portraitFile(person.id)
+  const photo = portrait(person, 'bust')
   return (
     <li className="person-card">
-      <div className={`person-card__art tone-${person.look.tone}`}>
-        {photo ? <img src={photo} alt="" /> : <Portrait look={person.look} crop="bust" />}
+      <div className={`person-card__art tone-${person.tone}`}>
+        {photo && <img src={photo} alt="" loading="lazy" />}
         <span className="badge"><i className={`dot dot--${person.availability}`} />{t.availability[person.availability]}</span>
       </div>
       <h2><Link to={person.id === me.id ? '/profile' : `/people/${person.id}`}>{fullName(person)}</Link></h2>

@@ -56,7 +56,7 @@ export default function MyMood() {
               })}
             </ol>
           </Card>
-          <Card look="panel" className="c5 stack">
+          <Card look="panel" className="c5 stack" style={{ alignSelf: 'start' }}>
             <h2 className="row" style={{ fontSize: '1.4rem' }}><Lock size={19} />{t.mood.privacyTitle}</h2>
             <p className="muted">{t.mood.privacyText}</p>
             <Switch checked={settings.includeInAggregates} onChange={(v) => updateSettings({ includeInAggregates: v })} label={t.mood.aggregate} text={fill(t.mood.aggregateText, { n: MIN_GROUP })} />

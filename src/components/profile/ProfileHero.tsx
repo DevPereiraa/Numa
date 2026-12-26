@@ -3,7 +3,6 @@ import { ArrowUp, CalendarPlus, HeartHandshake, MapPin, Pencil, Plus } from 'luc
 import { Link } from 'react-router-dom'
 import { AudioPlayer } from '@/components/audio/AudioPlayer'
 import { BubbleField, MoodBubbles } from '@/components/mood/MoodBubbles'
-import { Portrait } from '@/components/portrait/Portrait'
 import { Avatar, Button, fullName, IconButton, SectionVisibility, VisibilityPicker } from '@/components/ui'
 import { useData } from '@/contexts/DataContext'
 import { useToast } from '@/contexts/ToastContext'
@@ -12,7 +11,7 @@ import { CATEGORY_TONE, DEPARTMENTS, SKILLS } from '@/mocks/catalog'
 import { entriesOf, moodSummary } from '@/services/mood'
 import type { Person, SectionKey, Visibility } from '@/types'
 import { uid } from '@/utils/id'
-import { portraitFile } from '@/utils/photos'
+import { portrait } from '@/utils/photos'
 import type { ProfileEditor } from './ProfileView'
 
 interface Props { person: Person; own: boolean; see: (s: SectionKey) => boolean; seesNote: (v: Visibility) => boolean; edit: (e: ProfileEditor) => void }
@@ -20,7 +19,7 @@ interface Props { person: Person; own: boolean; see: (s: SectionKey) => boolean;
 export function ProfileHero({ person, own, see, seesNote, edit }: Props) {
   const { t, tx, city, since, skill } = useI18n()
   const { db } = useData()
-  const photo = person.photo ?? portraitFile(person.id)
+  const photo = portrait(person, 'full')
   const longest = Math.max(person.first.length, person.last.length, 5)
   const stickies = db.notes.filter((n) => n.personId === person.id && n.kind === 'note' && seesNote(n.visibility) && tx(n.text).length <= 80).slice(0, 3)
   const summary = useMemo(() => moodSummary(entriesOf(db.moods, person.id).slice(0, 10)), [db.moods, person.id])
@@ -33,7 +32,7 @@ export function ProfileHero({ person, own, see, seesNote, edit }: Props) {
   return (
     <div className="hero" style={{ '--len': longest } as CSSProperties}>
       <h1 className="hero__name"><span>{person.first}</span> <span>{person.last}</span></h1>
-      <div className="hero__figure">{photo ? <img src={photo} alt={fullName(person)} className={person.photo ? 'hero__photo' : 'hero__cutout'} /> : <Portrait look={person.look} crop="full" title={fullName(person)} />}</div>
+      <div className="hero__figure">{photo && <img src={photo} alt={fullName(person)} className={person.photo ? 'hero__photo' : 'hero__cutout'} />}</div>
       <span className="hero__role">{tx(person.role)}</span>
       {stickies.length > 0 && <ul className="hero__stickies">{stickies.map((n) => <li key={n.id} className={`sticky tone-${n.tone}`}>{tx(n.text)}</li>)}</ul>}
 
