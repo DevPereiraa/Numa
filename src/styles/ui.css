@@ -126,6 +126,7 @@ dialog.modal::backdrop { background: var(--scrim); }
 /* Dropdown */
 .menu { position: relative; display: inline-flex; }
 .menu__pop { position: absolute; top: calc(100% + 8px); right: 0; z-index: 50; min-width: 220px; width: max-content; max-width: min(340px, calc(100vw - 32px)); padding: 8px; border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: var(--shadow-pop), 0 0 0 1px var(--line); animation: pop 200ms var(--ease); max-height: min(70dvh, 560px); overflow-y: auto; }
+.menu__pop:has(.notices) { width: min(400px, calc(100vw - 32px)); max-width: none; }
 .menu__pop--start { right: auto; left: 0; }
 .menu__title { padding: 8px 12px 6px; font-size: var(--text-xs); color: var(--ink-2); }
 .menu__item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 12px; border-radius: 15px; line-height: 1.3; }

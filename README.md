@@ -1,286 +1,286 @@
 # Numa
 
-**See the person, not just the profile.** A People Experience and talent platform that helps companies know, develop and value the people behind the job titles. It is a frontend-only demo for a fictional company, Numa Studio: 25 people, 5 departments and 5 teams.
+**Veja a pessoa, não apenas o perfil.** Uma plataforma de experiência das pessoas e gestão de talentos que ajuda empresas a conhecer, desenvolver e valorizar quem está por trás dos cargos. É uma demonstração somente frontend, com uma empresa fictícia, a Numa Studio: 25 pessoas, 5 departamentos e 5 equipes.
 
 <p>
-  <a href="docs/screens/profile-web-full.webp"><img src="docs/screens/profile-web.webp" width="76%" alt="My Profile on the web"></a>
-  <a href="docs/screens/profile-mobile-full.webp"><img src="docs/screens/profile-mobile.webp" width="21%" alt="My Profile on mobile"></a>
+  <a href="docs/screens/profile-web-full.webp"><img src="docs/screens/profile-web.webp" width="76%" alt="Meu Perfil na web"></a>
+  <a href="docs/screens/profile-mobile-full.webp"><img src="docs/screens/profile-mobile.webp" width="21%" alt="Meu Perfil no celular"></a>
 </p>
 
-- **Two experiences:** Employee, and People & Culture for managers.
-- **Three languages** (English, Portuguese, Spanish) and **light and dark themes**, switched without reloading.
-- **Privacy by section:** people decide who sees what, and the interface always shows it.
-- **Everything is saved in the browser.** No backend and no external APIs.
+- **Duas experiências:** Colaborador, e Pessoas & Cultura para quem lidera.
+- **Três idiomas** (inglês, português e espanhol) e **temas claro e escuro**, trocados sem recarregar a página.
+- **Privacidade por seção:** cada pessoa decide quem vê o quê, e a interface sempre mostra isso.
+- **Tudo fica salvo no navegador.** Sem backend e sem APIs externas.
 
-## Run
+## Como rodar
 
 ```bash
 npm install
-npm run dev      # development
-npm run build    # type check + production build
-npm run preview  # serve the build
+npm run dev      # desenvolvimento
+npm run build    # checagem de tipos + build de produção
+npm run preview  # serve o build
 ```
 
-Built with React 19, TypeScript, Vite, React Router, Recharts, date-fns and Lucide.
+Feito com React 19, TypeScript, Vite, React Router, Recharts, date-fns e Lucide.
 
-## Demo profiles
+## Perfis de demonstração
 
-Switch between them from the avatar, at the top right.
+Troque de perfil pelo avatar, no canto superior direito.
 
-| Person | Role | Sees |
+| Pessoa | Cargo | O que vê |
 | --- | --- | --- |
-| Emily Parker | Senior Product Designer | Employee experience |
-| Luke Foster | Frontend Engineer | Employee experience |
-| Ryan Mitchell | Design Lead | Employee and People & Culture, for the people Ryan manages |
-| Angela Robinson | Head of People & Culture | Employee and People & Culture, for the whole company |
+| Emily Parker | Designer de Produto Sênior | Experiência de colaborador |
+| Luke Foster | Engenheiro Frontend | Experiência de colaborador |
+| Ryan Mitchell | Líder de Design | Colaborador e Pessoas & Cultura, para as pessoas que lidera |
+| Angela Robinson | Diretora de Pessoas e Cultura | Colaborador e Pessoas & Cultura, para a empresa toda |
 
-## Screens
+## Telas
 
-Web on the left, mobile on the right. Click an image to open the full page.
+Web à esquerda, celular à direita. Clique em uma imagem para abrir a página inteira. Os prints mostram o app em inglês, o idioma padrão.
 
-- **Personal:** [My Profile](#my-profile) · [My Mood](#my-mood) · [My Development](#my-development) · [My Voice](#my-voice) · [My Journal](#my-journal)
-- **People:** [People Directory](#people-directory) · [Person profile](#person-profile) · [Teams](#teams) · [Skills & Talents](#skills--talents) · [Connections](#connections) · [Recognition](#recognition) · [One-on-Ones](#one-on-ones)
-- **Management:** [Team Insights](#team-insights) · [Development Plans](#development-plans)
-- **Workspace:** [Overview](#overview) · [Organization](#organization) · [Settings](#settings)
+- **Pessoal:** [Meu Perfil](#meu-perfil) · [Meu Humor](#meu-humor) · [Meu Desenvolvimento](#meu-desenvolvimento) · [Minha Voz](#minha-voz) · [Meu Diário](#meu-diário)
+- **Pessoas:** [Diretório de Pessoas](#diretório-de-pessoas) · [Perfil de um colega](#perfil-de-um-colega) · [Equipes](#equipes) · [Competências & Talentos](#competências--talentos) · [Conexões](#conexões) · [Reconhecimento](#reconhecimento) · [Conversas 1:1](#conversas-11)
+- **Gestão:** [Insights da Equipe](#insights-da-equipe) · [Planos de Desenvolvimento](#planos-de-desenvolvimento)
+- **Espaço:** [Visão Geral](#visão-geral) · [Organização](#organização) · [Configurações](#configurações)
 
-### Personal
+### Pessoal
 
-#### My Profile
+#### Meu Perfil
 
-`/profile`: The heart of the product: one person, seen whole. The header combines a cut-out portrait, the name, availability, sticky notes and the feelings the person recorded.
+`/profile`: o coração do produto: uma pessoa vista por inteiro. O topo reúne o retrato recortado, o nome, a disponibilidade, os bilhetes e os sentimentos que a pessoa registrou.
 
-- Introduction, core values, skills, work preferences, work style, What I bring / What I need, goals, notes and a journey timeline, all editable in place.
-- A visibility badge on each section shows who can see it, and **Preview as** shows the page as a teammate, anyone or your manager would see it.
-- Profile completeness is only a guide to what is left to fill in, never a score.
-
-<p>
-  <a href="docs/screens/profile-web-full.webp"><img src="docs/screens/profile-web.webp" width="76%" alt="My Profile on the web"></a>
-  <a href="docs/screens/profile-mobile-full.webp"><img src="docs/screens/profile-mobile.webp" width="21%" alt="My Profile on mobile"></a>
-</p>
-
-#### My Mood
-
-`/mood`: A voluntary check-in about feelings, energy, motivation and what influenced the day. Any question can be skipped.
-
-- Weekly bubbles, a mood timeline (7 or 30 days), energy and motivation trends, and personal reflections.
-- Private by default, with a switch to leave the anonymous team averages at any time.
+- Apresentação, valores pessoais, competências, preferências e estilo de trabalho, o que ofereço e o que preciso, objetivos, notas e a trajetória na empresa, tudo editável na própria página.
+- Um selo em cada seção mostra quem pode vê-la, e **Ver como** exibe a página como alguém da equipe, qualquer pessoa ou a sua liderança a veria.
+- O indicador de preenchimento só orienta o que ainda falta. Nunca é uma nota.
 
 <p>
-  <a href="docs/screens/mood-web-full.webp"><img src="docs/screens/mood-web.webp" width="76%" alt="My Mood on the web"></a>
-  <a href="docs/screens/mood-mobile-full.webp"><img src="docs/screens/mood-mobile.webp" width="21%" alt="My Mood on mobile"></a>
+  <a href="docs/screens/profile-web-full.webp"><img src="docs/screens/profile-web.webp" width="76%" alt="Meu Perfil na web"></a>
+  <a href="docs/screens/profile-mobile-full.webp"><img src="docs/screens/profile-mobile.webp" width="21%" alt="Meu Perfil no celular"></a>
 </p>
 
-#### My Development
+#### Meu Humor
 
-`/development`: Where the person wants to go and how they are getting there.
+`/mood`: um check-in voluntário sobre sentimentos, energia, motivação e o que influenciou o dia. Qualquer pergunta pode ser pulada.
 
-- Career goals for the next months, the next year or two, and one day.
-- Growth plans with steps, due date, progress, feedback and status.
-- Development areas (want to learn, developing, confident) and a list of achievements.
+- Bolhas da semana, linha do tempo do humor (7 ou 30 dias), tendências de energia e motivação e reflexões pessoais.
+- Privado por padrão, com uma opção para sair das médias anônimas da equipe quando quiser.
 
 <p>
-  <a href="docs/screens/development-web-full.webp"><img src="docs/screens/development-web.webp" width="76%" alt="My Development on the web"></a>
-  <a href="docs/screens/development-mobile-full.webp"><img src="docs/screens/development-mobile.webp" width="21%" alt="My Development on mobile"></a>
+  <a href="docs/screens/mood-web-full.webp"><img src="docs/screens/mood-web.webp" width="76%" alt="Meu Humor na web"></a>
+  <a href="docs/screens/mood-mobile-full.webp"><img src="docs/screens/mood-mobile.webp" width="21%" alt="Meu Humor no celular"></a>
 </p>
 
-#### My Voice
+#### Meu Desenvolvimento
 
-`/voice`: A spoken introduction of up to 90 seconds, recorded with the browser microphone.
+`/development`: aonde a pessoa quer chegar e como está avançando.
 
-- Record, pause, resume, play, delete and record again, with a live waveform.
-- A written version for anyone who cannot or would rather not listen.
-- Recordings stay in the browser. The demo voices are synthesised and labelled as such.
+- Objetivos de carreira para os próximos meses, para daqui a um ou dois anos e para um dia.
+- Planos de crescimento com etapas, prazo, progresso, feedback e status.
+- Áreas de desenvolvimento (quero aprender, estou desenvolvendo, tenho segurança) e uma lista de conquistas.
 
 <p>
-  <a href="docs/screens/voice-web-full.webp"><img src="docs/screens/voice-web.webp" width="76%" alt="My Voice on the web"></a>
-  <a href="docs/screens/voice-mobile-full.webp"><img src="docs/screens/voice-mobile.webp" width="21%" alt="My Voice on mobile"></a>
+  <a href="docs/screens/development-web-full.webp"><img src="docs/screens/development-web.webp" width="76%" alt="Meu Desenvolvimento na web"></a>
+  <a href="docs/screens/development-mobile-full.webp"><img src="docs/screens/development-mobile.webp" width="21%" alt="Meu Desenvolvimento no celular"></a>
 </p>
 
-#### My Journal
+#### Minha Voz
 
-`/journal`: A quiet place for longer entries and short notes, grouped by month.
+`/voice`: uma apresentação falada de até 90 segundos, gravada com o microfone do navegador.
 
-- Writing prompts for when the page is blank.
-- Each entry has its own visibility, and starts private.
+- Gravar, pausar, retomar, ouvir, excluir e gravar de novo, com a forma de onda ao vivo.
+- Uma versão escrita para quem não pode ou prefere não ouvir.
+- As gravações ficam no navegador. As vozes de demonstração são sintetizadas e identificadas como tal.
 
 <p>
-  <a href="docs/screens/journal-web-full.webp"><img src="docs/screens/journal-web.webp" width="76%" alt="My Journal on the web"></a>
-  <a href="docs/screens/journal-mobile-full.webp"><img src="docs/screens/journal-mobile.webp" width="21%" alt="My Journal on mobile"></a>
+  <a href="docs/screens/voice-web-full.webp"><img src="docs/screens/voice-web.webp" width="76%" alt="Minha Voz na web"></a>
+  <a href="docs/screens/voice-mobile-full.webp"><img src="docs/screens/voice-mobile.webp" width="21%" alt="Minha Voz no celular"></a>
 </p>
 
-### People
+#### Meu Diário
 
-#### People Directory
+`/journal`: um lugar tranquilo para textos mais longos e notas curtas, organizados por mês.
 
-`/people`: Everyone at the studio, with photo, role, main skills, values and a short introduction.
-
-- Search by name; filter by department, skill, location and availability; sort the results.
+- Sugestões de escrita para quando a página está em branco.
+- Cada registro tem a própria visibilidade e começa privado.
 
 <p>
-  <a href="docs/screens/people-web-full.webp"><img src="docs/screens/people-web.webp" width="76%" alt="People Directory on the web"></a>
-  <a href="docs/screens/people-mobile-full.webp"><img src="docs/screens/people-mobile.webp" width="21%" alt="People Directory on mobile"></a>
+  <a href="docs/screens/journal-web-full.webp"><img src="docs/screens/journal-web.webp" width="76%" alt="Meu Diário na web"></a>
+  <a href="docs/screens/journal-mobile-full.webp"><img src="docs/screens/journal-mobile.webp" width="21%" alt="Meu Diário no celular"></a>
 </p>
 
-#### Person profile
+### Pessoas
 
-`/people/:id`: A colleague’s full profile, showing only what they chose to share with you.
+#### Diretório de Pessoas
 
-- Recognise them or plan a conversation from the header.
-- The page says which sections are not shared, instead of hiding that they exist.
+`/people`: todas as pessoas do estúdio, com foto, cargo, principais competências, valores e uma breve apresentação.
+
+- Busca por nome, filtros por departamento, competência, localização e disponibilidade, e ordenação.
 
 <p>
-  <a href="docs/screens/person-web-full.webp"><img src="docs/screens/person-web.webp" width="76%" alt="Person profile on the web"></a>
-  <a href="docs/screens/person-mobile-full.webp"><img src="docs/screens/person-mobile.webp" width="21%" alt="Person profile on mobile"></a>
+  <a href="docs/screens/people-web-full.webp"><img src="docs/screens/people-web.webp" width="76%" alt="Diretório de Pessoas na web"></a>
+  <a href="docs/screens/people-mobile-full.webp"><img src="docs/screens/people-mobile.webp" width="21%" alt="Diretório de Pessoas no celular"></a>
 </p>
 
-#### Teams
+#### Perfil de um colega
 
-`/teams`: The five teams as constellations of people. Choose one to see what it is made of.
+`/people/:id`: o perfil completo de outra pessoa, só com o que ela escolheu compartilhar com você.
 
-- Manager, members, shared goals and common interests.
-- Team composition shows how skills are spread across areas, with no individual comparison.
+- Dá para reconhecer a pessoa ou marcar uma conversa direto do topo.
+- A página informa quais seções não foram compartilhadas, em vez de esconder que elas existem.
 
 <p>
-  <a href="docs/screens/teams-web-full.webp"><img src="docs/screens/teams-web.webp" width="76%" alt="Teams on the web"></a>
-  <a href="docs/screens/teams-mobile-full.webp"><img src="docs/screens/teams-mobile.webp" width="21%" alt="Teams on mobile"></a>
+  <a href="docs/screens/person-web-full.webp"><img src="docs/screens/person-web.webp" width="76%" alt="Perfil de um colega na web"></a>
+  <a href="docs/screens/person-mobile-full.webp"><img src="docs/screens/person-mobile.webp" width="21%" alt="Perfil de um colega no celular"></a>
 </p>
 
-#### Skills & Talents
+#### Equipes
 
-`/skills`: A map of the knowledge people chose to share.
+`/teams`: as cinco equipes como constelações de pessoas. Escolha uma para ver do que ela é feita.
 
-- **Explore** a skill to see who knows it and who wants to learn it.
-- **Skills matrix**, distribution **by team** and your own **collections** of skills.
-- Levels are self-declared.
+- Gestor, integrantes, objetivos compartilhados e interesses em comum.
+- A composição da equipe mostra como as competências se distribuem por área, sem comparar indivíduos.
 
 <p>
-  <a href="docs/screens/skills-web-full.webp"><img src="docs/screens/skills-web.webp" width="76%" alt="Skills & Talents on the web"></a>
-  <a href="docs/screens/skills-mobile-full.webp"><img src="docs/screens/skills-mobile.webp" width="21%" alt="Skills & Talents on mobile"></a>
+  <a href="docs/screens/teams-web-full.webp"><img src="docs/screens/teams-web.webp" width="76%" alt="Equipes na web"></a>
+  <a href="docs/screens/teams-mobile-full.webp"><img src="docs/screens/teams-mobile.webp" width="21%" alt="Equipes no celular"></a>
 </p>
 
-#### Connections
+#### Competências & Talentos
 
-`/connections`: Suggestions for people worth talking to, based only on shared information. Each one says why.
+`/skills`: um mapa do conhecimento que as pessoas escolheram compartilhar.
 
-- People who can teach you, learn from you, share your interests or complement your skills.
-- Available mentors and interest groups to join or create.
+- **Explorar** uma competência mostra quem a domina e quem quer aprendê-la.
+- **Matriz de competências**, distribuição **por equipe** e **coleções** próprias.
+- Os níveis são autodeclarados.
 
 <p>
-  <a href="docs/screens/connections-web-full.webp"><img src="docs/screens/connections-web.webp" width="76%" alt="Connections on the web"></a>
-  <a href="docs/screens/connections-mobile-full.webp"><img src="docs/screens/connections-mobile.webp" width="21%" alt="Connections on mobile"></a>
+  <a href="docs/screens/skills-web-full.webp"><img src="docs/screens/skills-web.webp" width="76%" alt="Competências & Talentos na web"></a>
+  <a href="docs/screens/skills-mobile-full.webp"><img src="docs/screens/skills-mobile.webp" width="21%" alt="Competências & Talentos no celular"></a>
 </p>
 
-#### Recognition
+#### Conexões
 
-`/recognition`: A wall of thanks, each message tied to one of the company values.
+`/connections`: sugestões de pessoas com quem vale a pena conversar, baseadas só em informações compartilhadas. Cada sugestão explica o motivo.
 
-- Send recognition, filter by value, and see what you received or gave.
+- Pessoas que podem ensinar você, aprender com você, dividir interesses ou complementar suas competências.
+- Mentores disponíveis e grupos de interesse para participar ou criar.
 
 <p>
-  <a href="docs/screens/recognition-web-full.webp"><img src="docs/screens/recognition-web.webp" width="76%" alt="Recognition on the web"></a>
-  <a href="docs/screens/recognition-mobile-full.webp"><img src="docs/screens/recognition-mobile.webp" width="21%" alt="Recognition on mobile"></a>
+  <a href="docs/screens/connections-web-full.webp"><img src="docs/screens/connections-web.webp" width="76%" alt="Conexões na web"></a>
+  <a href="docs/screens/connections-mobile-full.webp"><img src="docs/screens/connections-mobile.webp" width="21%" alt="Conexões no celular"></a>
 </p>
 
-#### One-on-Ones
+#### Reconhecimento
 
-`/one-on-ones`: Conversations between two people: prepare, talk, and remember what was agreed.
+`/recognition`: um mural de agradecimentos, cada mensagem ligada a um valor da empresa.
 
-- Topics, notes and next steps with an owner; open commitments carry over from earlier conversations.
-- Every note has its own visibility, starting with “Only me”. Past conversations stay in the history.
+- Envie um reconhecimento, filtre por valor e veja o que recebeu ou enviou.
 
 <p>
-  <a href="docs/screens/one-on-ones-web-full.webp"><img src="docs/screens/one-on-ones-web.webp" width="76%" alt="One-on-Ones on the web"></a>
-  <a href="docs/screens/one-on-ones-mobile-full.webp"><img src="docs/screens/one-on-ones-mobile.webp" width="21%" alt="One-on-Ones on mobile"></a>
+  <a href="docs/screens/recognition-web-full.webp"><img src="docs/screens/recognition-web.webp" width="76%" alt="Reconhecimento na web"></a>
+  <a href="docs/screens/recognition-mobile-full.webp"><img src="docs/screens/recognition-mobile.webp" width="21%" alt="Reconhecimento no celular"></a>
 </p>
 
-### Management
+#### Conversas 1:1
 
-#### Team Insights
+`/one-on-ones`: conversas entre duas pessoas: preparar, conversar e lembrar do que foi combinado.
 
-`/insights`: Aggregated signals that help a manager start better conversations. Never individual scores.
-
-- Engagement, check-in participation, development progress, recognition, career goals, skills and work preferences.
-- Feelings appear only for groups of 5 or more people who opted in. Choose the Signal team to see the data withheld.
+- Tópicos, observações e próximos passos com responsável. Compromissos em aberto reaparecem na conversa seguinte.
+- Cada observação tem a própria visibilidade, que começa em "só eu". As conversas passadas ficam no histórico.
 
 <p>
-  <a href="docs/screens/insights-web-full.webp"><img src="docs/screens/insights-web.webp" width="76%" alt="Team Insights on the web"></a>
-  <a href="docs/screens/insights-mobile-full.webp"><img src="docs/screens/insights-mobile.webp" width="21%" alt="Team Insights on mobile"></a>
+  <a href="docs/screens/one-on-ones-web-full.webp"><img src="docs/screens/one-on-ones-web.webp" width="76%" alt="Conversas 1:1 na web"></a>
+  <a href="docs/screens/one-on-ones-mobile-full.webp"><img src="docs/screens/one-on-ones-mobile.webp" width="21%" alt="Conversas 1:1 no celular"></a>
 </p>
 
-#### Development Plans
+### Gestão
 
-`/plans`: The plans people shared with their manager or with People & Culture.
+#### Insights da Equipe
 
-- Create plans, update steps, add milestones and feedback, pause or complete them.
-- Filter by status and by person.
+`/insights`: sinais agregados que ajudam a liderança a começar conversas melhores. Nunca pontuações individuais.
+
+- Engajamento, participação em check-ins, avanço dos planos, reconhecimentos, objetivos de carreira, competências e preferências de trabalho.
+- Sentimentos só aparecem para grupos com 5 ou mais pessoas que aceitaram participar. Escolha a equipe Signal para ver os dados ocultos por essa regra.
 
 <p>
-  <a href="docs/screens/plans-web-full.webp"><img src="docs/screens/plans-web.webp" width="76%" alt="Development Plans on the web"></a>
-  <a href="docs/screens/plans-mobile-full.webp"><img src="docs/screens/plans-mobile.webp" width="21%" alt="Development Plans on mobile"></a>
+  <a href="docs/screens/insights-web-full.webp"><img src="docs/screens/insights-web.webp" width="76%" alt="Insights da Equipe na web"></a>
+  <a href="docs/screens/insights-mobile-full.webp"><img src="docs/screens/insights-mobile.webp" width="21%" alt="Insights da Equipe no celular"></a>
 </p>
 
-### Workspace
+#### Planos de Desenvolvimento
 
-#### Overview
+`/plans`: os planos que as pessoas compartilharam com a liderança ou com Pessoas & Cultura.
 
-`/overview`: The start of the day: a quick check-in, the next conversation, your next step and someone to meet.
-
-- Managers also see plans that have gone quiet and the availability of their team.
+- Crie planos, atualize etapas, adicione marcos e feedback, pause ou conclua.
+- Filtre por status e por pessoa.
 
 <p>
-  <a href="docs/screens/overview-web-full.webp"><img src="docs/screens/overview-web.webp" width="76%" alt="Overview on the web"></a>
-  <a href="docs/screens/overview-mobile-full.webp"><img src="docs/screens/overview-mobile.webp" width="21%" alt="Overview on mobile"></a>
+  <a href="docs/screens/plans-web-full.webp"><img src="docs/screens/plans-web.webp" width="76%" alt="Planos de Desenvolvimento na web"></a>
+  <a href="docs/screens/plans-mobile-full.webp"><img src="docs/screens/plans-mobile.webp" width="21%" alt="Planos de Desenvolvimento no celular"></a>
 </p>
 
-#### Organization
+### Espaço
 
-`/organization`: Who the company is: mission, vision, values, departments and leadership.
+#### Visão Geral
 
-- In the People & Culture experience, the organization and its values can be edited.
-- **Where our values meet yours** links company values to the personal values people share.
+`/overview`: o começo do dia: um check-in rápido, a próxima conversa, o seu próximo passo e alguém para conhecer.
+
+- Quem lidera também vê os planos parados há mais tempo e a disponibilidade da equipe.
 
 <p>
-  <a href="docs/screens/organization-web-full.webp"><img src="docs/screens/organization-web.webp" width="76%" alt="Organization on the web"></a>
-  <a href="docs/screens/organization-mobile-full.webp"><img src="docs/screens/organization-mobile.webp" width="21%" alt="Organization on mobile"></a>
+  <a href="docs/screens/overview-web-full.webp"><img src="docs/screens/overview-web.webp" width="76%" alt="Visão Geral na web"></a>
+  <a href="docs/screens/overview-mobile-full.webp"><img src="docs/screens/overview-mobile.webp" width="21%" alt="Visão Geral no celular"></a>
 </p>
 
-#### Settings
+#### Organização
 
-`/settings`: Profile, privacy, notifications, account, organization and preferences.
+`/organization`: quem é a empresa: missão, visão, valores, departamentos e liderança.
 
-- Set the visibility of each section, or make everything private at once.
-- **Account → Restore demo data** returns to the original content.
+- Na experiência Pessoas & Cultura, é possível editar a organização e os valores.
+- **Onde nossos valores encontram os seus** liga os valores da empresa aos valores pessoais que as pessoas compartilham.
 
 <p>
-  <a href="docs/screens/settings-web-full.webp"><img src="docs/screens/settings-web.webp" width="76%" alt="Settings on the web"></a>
-  <a href="docs/screens/settings-mobile-full.webp"><img src="docs/screens/settings-mobile.webp" width="21%" alt="Settings on mobile"></a>
+  <a href="docs/screens/organization-web-full.webp"><img src="docs/screens/organization-web.webp" width="76%" alt="Organização na web"></a>
+  <a href="docs/screens/organization-mobile-full.webp"><img src="docs/screens/organization-mobile.webp" width="21%" alt="Organização no celular"></a>
 </p>
 
-### Dark mode
+#### Configurações
 
-The first visit follows the system theme; a manual choice is remembered. Dark mode has its own colour tokens instead of inverted colours.
+`/settings`: perfil, privacidade, notificações, conta, organização e preferências.
+
+- Defina a visibilidade de cada seção ou torne tudo privado de uma vez.
+- **Conta → Restaurar dados de demonstração** volta ao conteúdo original.
 
 <p>
-  <a href="docs/screens/profile-dark-web-full.webp"><img src="docs/screens/profile-dark-web.webp" width="76%" alt="Dark mode on the web"></a>
-  <a href="docs/screens/profile-dark-mobile-full.webp"><img src="docs/screens/profile-dark-mobile.webp" width="21%" alt="Dark mode on mobile"></a>
+  <a href="docs/screens/settings-web-full.webp"><img src="docs/screens/settings-web.webp" width="76%" alt="Configurações na web"></a>
+  <a href="docs/screens/settings-mobile-full.webp"><img src="docs/screens/settings-mobile.webp" width="21%" alt="Configurações no celular"></a>
 </p>
 
-## Structure
+### Tema escuro
 
-| Folder | Role |
+A primeira visita segue o tema do sistema, e a escolha manual fica salva. O tema escuro tem cores próprias, em vez de cores invertidas.
+
+<p>
+  <a href="docs/screens/profile-dark-web-full.webp"><img src="docs/screens/profile-dark-web.webp" width="76%" alt="Tema escuro na web"></a>
+  <a href="docs/screens/profile-dark-mobile-full.webp"><img src="docs/screens/profile-dark-mobile.webp" width="21%" alt="Tema escuro no celular"></a>
+</p>
+
+## Estrutura
+
+| Pasta | Função |
 | --- | --- |
-| `src/types` | Domain model |
-| `src/mocks` | Demo people, activity and catalogs, in three languages |
-| `src/services` | Storage, privacy rules, aggregation, matching, audio, migration of saved data |
-| `src/contexts` | Preferences, data and session, toasts |
-| `src/locales` | Interface text in English, Portuguese and Spanish (checked by TypeScript) |
-| `docs/screens` | Screenshots used in this file |
-| `src/components`, `src/pages`, `src/styles` | Design system, screens and theme tokens |
+| `src/types` | Modelo de domínio |
+| `src/mocks` | Pessoas, atividades e catálogos de demonstração, em três idiomas |
+| `src/services` | Armazenamento, regras de privacidade, agregação, sugestões, áudio e migração de dados salvos |
+| `src/contexts` | Preferências, dados e sessão, avisos |
+| `src/locales` | Textos da interface em inglês, português e espanhol (conferidos pelo TypeScript) |
+| `src/components`, `src/pages`, `src/styles` | Design system, telas e cores dos temas |
+| `docs/screens` | Prints usados neste arquivo |
 
-## Privacy model
+## Modelo de privacidade
 
-Each profile section is Private, Shared (team and manager), Organization or Management. Moods, notes and voice are private by default. Feelings are only aggregated for groups of 5 or more people who opted in. **These permissions are simulated in the browser and are not production security.**
+Cada seção do perfil tem um nível: Privado (só a pessoa), Compartilhado (equipe e liderança), Organização (todos) ou Gestão (lideranças e Pessoas & Cultura). Humor, notas e voz são privados por padrão. Sentimentos só são agregados para grupos com 5 ou mais pessoas que aceitaram participar. **Essas permissões são simuladas no navegador e não representam segurança de produção.**
 
-## Portraits
+## Retratos
 
-Stock photos, mostly from Unsplash, cut out and cropped. Each person has three files in `src/assets/portraits`: `<id>.webp` (figure for the profile header), `<id>-bust.webp` (cards) and `<id>-face.webp` (avatars). Sources are listed in [CREDITS.md](src/assets/portraits/CREDITS.md). The people pictured are not related to the fictional profiles.
+Fotos de banco de imagem, quase todas do Unsplash, recortadas. Cada pessoa tem três arquivos em `src/assets/portraits`: `<id>.webp` (topo do perfil), `<id>-bust.webp` (cards) e `<id>-face.webp` (avatares). As fontes estão em [CREDITS.md](src/assets/portraits/CREDITS.md). As pessoas fotografadas não têm relação com os perfis fictícios.
