@@ -4,26 +4,26 @@ import { l } from './catalog'
 import { peopleA } from './people-a'
 import { peopleB } from './people-b'
 
-export const DB_VERSION = 3
+export const DB_VERSION = 4
 
 const teams = (): Team[] => [
-  { id: 'canvas', name: 'Canvas', leadId: 'theo', tone: 'lilac', purpose: l('We shape the products people touch every day.', 'Damos forma aos produtos que as pessoas usam todos os dias.', 'Damos forma a los productos que la gente usa cada día.'),
+  { id: 'canvas', name: 'Canvas', leadId: 'ryan', tone: 'lilac', purpose: l('We shape the products people touch every day.', 'Damos forma aos produtos que as pessoas usam todos os dias.', 'Damos forma a los productos que la gente usa cada día.'),
     goals: [
       { id: 't1', text: l('Launch the Aurora patient guide', 'Lançar o guia do paciente da Aurora', 'Lanzar la guía del paciente de Aurora'), done: false },
       { id: 't2', text: l('Keep one library for all products', 'Manter uma só biblioteca para todos os produtos', 'Mantener una sola biblioteca para todos los productos'), done: true },
       { id: 't3', text: l('Design reviews led by a different person each month', 'Revisões de design conduzidas por uma pessoa diferente a cada mês', 'Revisiones de diseño dirigidas por una persona distinta cada mes'), done: false },
     ] },
-  { id: 'foundation', name: 'Foundation', leadId: 'ines', tone: 'sky', purpose: l('We keep things standing, so nobody has to think about it.', 'Mantemos tudo de pé para que ninguém precise pensar nisso.', 'Mantenemos todo en pie para que nadie tenga que pensarlo.'),
+  { id: 'foundation', name: 'Foundation', leadId: 'megan', tone: 'sky', purpose: l('We keep things standing, so nobody has to think about it.', 'Mantemos tudo de pé para que ninguém precise pensar nisso.', 'Mantenemos todo en pie para que nadie tenga que pensarlo.'),
     goals: [
       { id: 't1', text: l('Zero night alerts that could have waited', 'Zero alertas noturnos que poderiam esperar', 'Cero alertas nocturnas que podían esperar'), done: false },
       { id: 't2', text: l('Every new screen tested by keyboard', 'Toda tela nova testada pelo teclado', 'Cada pantalla nueva probada con teclado'), done: true },
     ] },
-  { id: 'signal', name: 'Signal', leadId: 'camila', tone: 'pink', purpose: l('We help good work be noticed, without shouting.', 'Ajudamos o bom trabalho a ser visto, sem gritar.', 'Ayudamos a que el buen trabajo se note, sin gritar.'),
+  { id: 'signal', name: 'Signal', leadId: 'chloe', tone: 'pink', purpose: l('We help good work be noticed, without shouting.', 'Ajudamos o bom trabalho a ser visto, sem gritar.', 'Ayudamos a que el buen trabajo se note, sin gritar.'),
     goals: [
       { id: 't1', text: l('One honest case study every month', 'Um estudo de caso sincero por mês', 'Un caso de estudio sincero al mes'), done: false },
       { id: 't2', text: l('Share experiment results with everyone', 'Compartilhar os resultados dos experimentos com todos', 'Compartir los resultados de los experimentos con todos'), done: false },
     ] },
-  { id: 'compass', name: 'Compass', leadId: 'hana', tone: 'yellow', purpose: l('We ask better questions before anyone builds an answer.', 'Fazemos perguntas melhores antes que alguém construa uma resposta.', 'Hacemos mejores preguntas antes de que alguien construya una respuesta.'),
+  { id: 'compass', name: 'Compass', leadId: 'hannah', tone: 'yellow', purpose: l('We ask better questions before anyone builds an answer.', 'Fazemos perguntas melhores antes que alguém construa uma resposta.', 'Hacemos mejores preguntas antes de que alguien construya una respuesta.'),
     goals: [
       { id: 't1', text: l('Everyone at the studio joins one interview', 'Todos no estúdio participam de uma entrevista', 'Todo el estudio participa en una entrevista'), done: false },
       { id: 't2', text: l('Research time in every proposal', 'Tempo de pesquisa em toda proposta', 'Tiempo de investigación en cada propuesta'), done: false },
@@ -58,9 +58,9 @@ export const DEFAULT_SETTINGS: UserSettings = {
   readNotifications: [],
 }
 
-/** Rafael is on leave and opted out, so team Signal is too small for mood averages. */
+/** Robert is on leave and opted out, so team Signal is too small for mood averages. */
 const settings = (people: Person[]) =>
-  Object.fromEntries(people.map((p) => [p.id, { ...DEFAULT_SETTINGS, includeInAggregates: p.id !== 'rafael' }]))
+  Object.fromEntries(people.map((p) => [p.id, { ...DEFAULT_SETTINGS, includeInAggregates: p.id !== 'robert' }]))
 
 export function createSeed(): Database {
   const people = [...peopleA(), ...peopleB()]
@@ -76,16 +76,16 @@ export function createSeed(): Database {
     recognitions: seedRecognitions(),
     notes: seedNotes(),
     collections: [
-      { id: 'c1', name: l('To launch a new product', 'Para lançar um produto', 'Para lanzar un producto'), skillIds: ['discovery', 'productDesign', 'react', 'apis', 'growth'], createdBy: 'priya' },
-      { id: 'c2', name: l('To make things accessible', 'Para tornar acessível', 'Para hacerlo accesible'), skillIds: ['accessibility', 'testing', 'userResearch', 'writing'], createdBy: 'yara' },
-      { id: 'c3', name: l('To tell our story', 'Para contar nossa história', 'Para contar nuestra historia'), skillIds: ['brandStrategy', 'storytelling', 'copywriting', 'visualIdentity', 'publicSpeaking'], createdBy: 'camila' },
+      { id: 'c1', name: l('To launch a new product', 'Para lançar um produto', 'Para lanzar un producto'), skillIds: ['discovery', 'productDesign', 'react', 'apis', 'growth'], createdBy: 'rachel' },
+      { id: 'c2', name: l('To make things accessible', 'Para tornar acessível', 'Para hacerlo accesible'), skillIds: ['accessibility', 'testing', 'userResearch', 'writing'], createdBy: 'lauren' },
+      { id: 'c3', name: l('To tell our story', 'Para contar nossa história', 'Para contar nuestra historia'), skillIds: ['brandStrategy', 'storytelling', 'copywriting', 'visualIdentity', 'publicSpeaking'], createdBy: 'chloe' },
     ],
     groups: [
-      { id: 'gr1', name: l('Clay & coffee', 'Argila & café', 'Arcilla y café'), description: l('Ceramics on the first Saturday of the month. Crooked bowls welcome.', 'Cerâmica no primeiro sábado do mês. Tigelas tortas são bem-vindas.', 'Cerámica el primer sábado del mes. Los cuencos torcidos son bienvenidos.'), tone: 'peach', members: ['emily', 'theo', 'camila', 'zoe', 'clara', 'tomas'] },
-      { id: 'gr2', name: l('Slow runners', 'Corredores sem pressa', 'Corredores sin prisa'), description: l('Nobody gets left behind. Podcasts allowed.', 'Ninguém fica para trás. Pode ouvir podcast.', 'Nadie se queda atrás. Se permiten pódcast.'), tone: 'mint', members: ['ines', 'priya', 'elias', 'samuel', 'rafael'] },
-      { id: 'gr3', name: l('One film a month', 'Um filme por mês', 'Una película al mes'), description: l('We watch apart and argue together.', 'Assistimos separados e discutimos juntos.', 'La vemos por separado y la discutimos en grupo.'), tone: 'lilac', members: ['noah', 'camila', 'diego', 'ruth', 'mei'] },
-      { id: 'gr4', name: l('The studio band', 'A banda do estúdio', 'La banda del estudio'), description: l('Bass, a choir that cannot sing, one very patient drummer.', 'Baixo, um coral que não canta e uma pessoa muito paciente na bateria.', 'Un bajo, un coro que no sabe cantar y una persona muy paciente a la batería.'), tone: 'sky', members: ['lucas', 'beatriz', 'noah', 'sofia', 'leila'] },
-      { id: 'gr5', name: l('Table for six', 'Mesa para seis', 'Mesa para seis'), description: l('Board games, bread by David.', 'Jogos de tabuleiro com pão do David.', 'Juegos de mesa con pan de David.'), tone: 'yellow', members: ['david', 'kenji', 'tomas', 'elias'] },
+      { id: 'gr1', name: l('Clay & coffee', 'Argila & café', 'Arcilla y café'), description: l('Ceramics on the first Saturday of the month. Crooked bowls welcome.', 'Cerâmica no primeiro sábado do mês. Tigelas tortas são bem-vindas.', 'Cerámica el primer sábado del mes. Los cuencos torcidos son bienvenidos.'), tone: 'peach', members: ['emily', 'ryan', 'chloe', 'zoe', 'claire', 'thomas'] },
+      { id: 'gr2', name: l('Slow runners', 'Corredores sem pressa', 'Corredores sin prisa'), description: l('Nobody gets left behind. Podcasts allowed.', 'Ninguém fica para trás. Pode ouvir podcast.', 'Nadie se queda atrás. Se permiten pódcast.'), tone: 'mint', members: ['megan', 'rachel', 'ethan', 'samuel', 'robert'] },
+      { id: 'gr3', name: l('One film a month', 'Um filme por mês', 'Una película al mes'), description: l('We watch apart and argue together.', 'Assistimos separados e discutimos juntos.', 'La vemos por separado y la discutimos en grupo.'), tone: 'lilac', members: ['noah', 'chloe', 'dylan', 'ruth', 'madison'] },
+      { id: 'gr4', name: l('The studio band', 'A banda do estúdio', 'La banda del estudio'), description: l('Bass, a choir that cannot sing, one very patient drummer.', 'Baixo, um coral que não canta e uma pessoa muito paciente na bateria.', 'Un bajo, un coro que no sabe cantar y una persona muy paciente a la batería.'), tone: 'sky', members: ['luke', 'brooke', 'noah', 'sarah', 'leah'] },
+      { id: 'gr5', name: l('Table for six', 'Mesa para seis', 'Mesa para seis'), description: l('Board games, bread by David.', 'Jogos de tabuleiro com pão do David.', 'Juegos de mesa con pan de David.'), tone: 'yellow', members: ['david', 'kevin', 'thomas', 'ethan'] },
     ],
     settings: settings(people),
   }

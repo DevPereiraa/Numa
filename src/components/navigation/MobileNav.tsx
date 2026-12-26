@@ -21,7 +21,7 @@ export function MobileNav() {
     <>
       <nav className="tabbar" aria-label={t.nav.main}>
         {tabs.map((p) => (
-          <Link key={p.path} to={p.path} aria-current={matches(pathname, p) ? 'page' : undefined}><p.icon size={21} /><span>{t.nav[p.label]}</span></Link>
+          <Link key={p.path} to={p.path} aria-current={matches(pathname, p) ? 'page' : undefined}><p.icon size={21} /><span>{p.label === 'directory' || p.label === 'oneOnOnes' ? t.nav[`${p.label}Short`] : t.nav[p.label]}</span></Link>
         ))}
         <button type="button" aria-expanded={open} aria-current={!inTabs ? 'true' : undefined} onClick={() => setOpen(true)}><Menu size={21} /><span>{t.nav.more}</span></button>
       </nav>

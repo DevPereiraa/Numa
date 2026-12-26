@@ -123,7 +123,7 @@ function NotificationBell() {
   )
 }
 
-const DEMO_IDS = ['emily', 'lucas', 'theo', 'amara']
+const DEMO_IDS = ['emily', 'luke', 'ryan', 'angela']
 
 export function DemoProfiles({ onDone }: { onDone?: () => void }) {
   const { t } = useI18n()

@@ -4,11 +4,11 @@ export const l = (en: string, pt: string, es: string): Localized => ({ en, pt, e
 const same = (name: string) => l(name, name, name)
 
 export const DEPARTMENTS: Record<DepartmentId, { name: Localized; tone: Tone; headId: string }> = {
-  design: { name: l('Design', 'Design', 'Diseño'), tone: 'lilac', headId: 'clara' },
+  design: { name: l('Design', 'Design', 'Diseño'), tone: 'lilac', headId: 'claire' },
   engineering: { name: l('Engineering', 'Engenharia', 'Ingeniería'), tone: 'sky', headId: 'david' },
   product: { name: l('Product', 'Produto', 'Producto'), tone: 'yellow', headId: 'samuel' },
-  marketing: { name: l('Brand & Marketing', 'Marca & Marketing', 'Marca y Marketing'), tone: 'pink', headId: 'rafael' },
-  people: { name: l('People & Culture', 'Pessoas & Cultura', 'Personas y Cultura'), tone: 'mint', headId: 'amara' },
+  marketing: { name: l('Brand & Marketing', 'Marca & Marketing', 'Marca y Marketing'), tone: 'pink', headId: 'robert' },
+  people: { name: l('People & Culture', 'Pessoas & Cultura', 'Personas y Cultura'), tone: 'mint', headId: 'angela' },
 }
 
 export const CATEGORY_TONE: Record<SkillCategory, Tone> = {

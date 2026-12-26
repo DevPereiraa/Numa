@@ -6,7 +6,7 @@ import { l } from './catalog'
 export const peopleA = (): Person[] => [
   person({
     id: 'emily', first: 'Emily', last: 'Parker', role: l('Senior Product Designer', 'Designer de Produto Sênior', 'Diseñadora de Producto Sénior'),
-    departmentId: 'design', teamId: 'canvas', managerId: 'theo', location: 'São Paulo', joinedDays: 1190, availability: 'available',
+    departmentId: 'design', teamId: 'canvas', managerId: 'ryan', location: 'São Paulo', joinedDays: 1190, availability: 'available',
     headline: l('I draw the problem before I draw the screen.', 'Desenho o problema antes de desenhar a tela.', 'Dibujo el problema antes de dibujar la pantalla.'),
     intro: l(
       'I like solving complex problems, working with people from different areas and turning ideas into something you can touch. I grew up in my grandmother’s sewing workshop, so I still believe every good thing has a neat inside.',
@@ -42,15 +42,15 @@ export const peopleA = (): Person[] => [
     journey: [
       ['project', 1010, l('Redesigned the onboarding of the Lumen app', 'Redesenhei o onboarding do app Lumen', 'Rediseñé la bienvenida de la app Lumen'), l('My first project here. I learned to say “I do not know yet”.', 'Meu primeiro projeto aqui. Aprendi a dizer “ainda não sei”.', 'Mi primer proyecto aquí. Aprendí a decir “todavía no lo sé”.')],
       ['role', 640, l('Became Senior Product Designer', 'Virei Designer de Produto Sênior', 'Pasé a Diseñadora de Producto Sénior')],
-      ['achievement', 402, l('One component library for four products', 'Uma biblioteca de componentes para quatro produtos', 'Una biblioteca de componentes para cuatro productos'), l('Lucas and I started it on a Friday afternoon.', 'Lucas e eu começamos numa sexta à tarde.', 'Lucas y yo la empezamos un viernes por la tarde.')],
+      ['achievement', 402, l('One component library for four products', 'Uma biblioteca de componentes para quatro produtos', 'Una biblioteca de componentes para cuatro productos'), l('Luke and I started it on a Friday afternoon.', 'Luke e eu começamos numa sexta à tarde.', 'Luke y yo la empezamos un viernes por la tarde.')],
       ['learning', 170, l('Finished a facilitation course', 'Concluí um curso de facilitação', 'Terminé un curso de facilitación')],
       ['project', 64, l('Led the discovery for the Aurora clinic', 'Conduzi a descoberta da clínica Aurora', 'Dirigí el descubrimiento de la clínica Aurora'), l('Fourteen interviews that changed the whole plan.', 'Catorze entrevistas que mudaram o plano inteiro.', 'Catorce entrevistas que cambiaron todo el plan.')],
     ],
     visibility: { voice: 'organization', preferences: 'organization' },
   }),
   person({
-    id: 'theo', first: 'Theo', last: 'Lindqvist', role: l('Design Lead', 'Líder de Design', 'Líder de Diseño'), access: 'manager', mentor: true,
-    departmentId: 'design', teamId: 'canvas', managerId: 'clara', location: 'Lisbon', joinedDays: 1820, availability: 'mentoring',
+    id: 'ryan', first: 'Ryan', last: 'Mitchell', role: l('Design Lead', 'Líder de Design', 'Líder de Diseño'), access: 'manager', mentor: true,
+    departmentId: 'design', teamId: 'canvas', managerId: 'claire', location: 'Lisbon', joinedDays: 1820, availability: 'mentoring',
     headline: l('Fewer meetings, better questions.', 'Menos reuniões, perguntas melhores.', 'Menos reuniones, mejores preguntas.'),
     intro: l('Swedish by birth, Portuguese by lunch. I lead the Canvas team, which mostly means clearing the path and staying out of it. I used to build wooden boats; the patience came with me.',
       'Sueco de nascimento, português na hora do almoço. Lidero a equipe Canvas, o que quase sempre significa abrir caminho e sair da frente. Já construí barcos de madeira; a paciência veio junto.',
@@ -69,13 +69,13 @@ export const peopleA = (): Person[] => [
     need: [['learn', l('Reading a budget without a translator', 'Ler um orçamento sem tradutor', 'Leer un presupuesto sin traductor')], ['support', l('Being told when I am too quiet', 'Que me avisem quando eu estiver quieto demais', 'Que me avisen cuando estoy demasiado callado')]],
     interests: ['hiking', 'ceramics', 'books'],
     tone: 'sky',
-    voice: [31, l('Theo here. I lead Canvas. My door is a calendar link, and Thursdays are for walking conversations by the river.', 'Aqui é o Theo. Lidero a Canvas. Minha porta é um link de agenda, e as quintas são para conversas caminhando perto do rio.', 'Soy Theo. Lidero Canvas. Mi puerta es un enlace de calendario, y los jueves son para conversar caminando junto al río.')],
+    voice: [31, l('Ryan here. I lead Canvas. My door is a calendar link, and Thursdays are for walking conversations by the river.', 'Aqui é o Ryan. Lidero a Canvas. Minha porta é um link de agenda, e as quintas são para conversas caminhando perto do rio.', 'Soy Ryan. Lidero Canvas. Mi puerta es un enlace de calendario, y los jueves son para conversar caminando junto al río.')],
     journey: [['role', 1300, l('Started leading Canvas', 'Comecei a liderar a Canvas', 'Empecé a liderar Canvas')], ['milestone', 500, l('Canvas turned three without losing anyone', 'A Canvas fez três anos sem perder ninguém', 'Canvas cumplió tres años sin perder a nadie')]],
     visibility: { voice: 'organization', goals: 'organization' },
   }),
   person({
-    id: 'lucas', first: 'Lucas', last: 'Ferreira', role: l('Frontend Engineer', 'Engenheiro Frontend', 'Ingeniero Frontend'),
-    departmentId: 'engineering', teamId: 'canvas', managerId: 'theo', location: 'Recife', joinedDays: 760, availability: 'focus',
+    id: 'luke', first: 'Luke', last: 'Foster', role: l('Frontend Engineer', 'Engenheiro Frontend', 'Ingeniero Frontend'),
+    departmentId: 'engineering', teamId: 'canvas', managerId: 'ryan', location: 'Recife', joinedDays: 760, availability: 'focus',
     headline: l('If it feels fast, someone cared.', 'Se parece rápido, alguém se importou.', 'Si se siente rápido, a alguien le importó.'),
     intro: l('Self-taught, stubborn, happiest when design and code argue and both win. I play bass badly in a forró band.', 'Autodidata, teimoso e feliz quando design e código discutem e os dois ganham. Toco baixo mal numa banda de forró.', 'Autodidacta, terco y feliz cuando diseño y código discuten y ganan los dos. Toco mal el bajo en una banda de forró.'),
     values: ['craft', 'collaboration', 'humour'],
@@ -90,8 +90,8 @@ export const peopleA = (): Person[] => [
     journey: [['project', 402, l('Co-built the shared component library', 'Construí com a Emily a biblioteca de componentes', 'Construí con Emily la biblioteca de componentes')], ['achievement', 120, l('Cut the Lumen loading time in half', 'Reduzi pela metade o carregamento do Lumen', 'Reduje a la mitad la carga de Lumen')]],
   }),
   person({
-    id: 'priya', first: 'Priya', last: 'Raman', role: l('Product Manager', 'Gerente de Produto', 'Gerente de Producto'), mentor: true,
-    departmentId: 'product', teamId: 'canvas', managerId: 'theo', location: 'London', joinedDays: 980, availability: 'available',
+    id: 'rachel', first: 'Rachel', last: 'Morgan', role: l('Product Manager', 'Gerente de Produto', 'Gerente de Producto'), mentor: true,
+    departmentId: 'product', teamId: 'canvas', managerId: 'ryan', location: 'London', joinedDays: 980, availability: 'available',
     headline: l('Professional untangler.', 'Desembaraçadora profissional.', 'Desenredadora profesional.'),
     intro: l('I translate between “we want” and “we can”. Three languages at home, four spreadsheets at work. Ask me why, I love that question.', 'Traduzo entre “a gente quer” e “a gente consegue”. Três idiomas em casa, quatro planilhas no trabalho. Me pergunte por quê, adoro essa pergunta.', 'Traduzco entre “queremos” y “podemos”. Tres idiomas en casa, cuatro hojas de cálculo en el trabajo. Pregúntame por qué, me encanta esa pregunta.'),
     values: ['honesty', 'learning', 'leadership'],
@@ -107,7 +107,7 @@ export const peopleA = (): Person[] => [
   }),
   person({
     id: 'noah', first: 'Noah', last: 'Bennett', role: l('Motion Designer', 'Designer de Motion', 'Diseñador de Movimiento'), mentor: true,
-    departmentId: 'design', teamId: 'canvas', managerId: 'theo', location: 'London', joinedDays: 410, availability: 'mentoring',
+    departmentId: 'design', teamId: 'canvas', managerId: 'ryan', location: 'London', joinedDays: 410, availability: 'mentoring',
     headline: l('Everything moves. I just decide when.', 'Tudo se move. Eu só decido quando.', 'Todo se mueve. Yo solo decido cuándo.'),
     intro: l('Former dancer. I still count frames the way I counted beats. Shy for the first ten minutes, then you will not get rid of me.', 'Ex-bailarino. Ainda conto quadros como contava compassos. Sou tímido nos primeiros dez minutos, depois ninguém se livra de mim.', 'Exbailarín. Sigo contando fotogramas como contaba compases. Tímido los primeros diez minutos; después no te libras de mí.'),
     values: ['creativity', 'courage', 'balance'],
@@ -124,7 +124,7 @@ export const peopleA = (): Person[] => [
     visibility: { voice: 'organization', mood: 'shared' },
   }),
   person({
-    id: 'ines', first: 'Inês', last: 'Carvalho', role: l('Engineering Lead', 'Líder de Engenharia', 'Líder de Ingeniería'), access: 'manager',
+    id: 'megan', first: 'Megan', last: 'Sullivan', role: l('Engineering Lead', 'Líder de Engenharia', 'Líder de Ingeniería'), access: 'manager',
     departmentId: 'engineering', teamId: 'foundation', managerId: 'david', location: 'Lisbon', joinedDays: 1500, availability: 'available',
     headline: l('Boring systems, interesting people.', 'Sistemas sem graça, pessoas interessantes.', 'Sistemas aburridos, personas interesantes.'),
     intro: l('My job is that nothing happens at 3 a.m. I came to engineering through physics and stayed for the debugging. Mother of twins, so I know about priorities.', 'Meu trabalho é que nada aconteça às 3 da manhã. Cheguei à engenharia pela física e fiquei pelo debug. Mãe de gêmeos, então entendo de prioridades.', 'Mi trabajo es que no pase nada a las 3 de la mañana. Llegué a la ingeniería por la física y me quedé por depurar. Madre de gemelos, así que sé de prioridades.'),
@@ -140,8 +140,8 @@ export const peopleA = (): Person[] => [
     journey: [['role', 900, l('Took over the Foundation team', 'Assumi a equipe Foundation', 'Asumí el equipo Foundation')], ['achievement', 95, l('A full year without a serious outage', 'Um ano inteiro sem uma queda séria', 'Un año entero sin una caída grave')]],
   }),
   person({
-    id: 'kenji', first: 'Kenji', last: 'Mori', role: l('Backend Engineer', 'Engenheiro Backend', 'Ingeniero Backend'),
-    departmentId: 'engineering', teamId: 'foundation', managerId: 'ines', location: 'Tokyo', joinedDays: 620, availability: 'focus',
+    id: 'kevin', first: 'Kevin', last: 'Brooks', role: l('Backend Engineer', 'Engenheiro Backend', 'Ingeniero Backend'),
+    departmentId: 'engineering', teamId: 'foundation', managerId: 'megan', location: 'Tokyo', joinedDays: 620, availability: 'focus',
     headline: l('Writes little. Means it.', 'Escreve pouco. Fala sério.', 'Escribe poco. Va en serio.'),
     intro: l('I prefer a good document to a long call. Bonsai, black coffee, clean migrations.', 'Prefiro um bom documento a uma ligação longa. Bonsai, café preto, migrações limpas.', 'Prefiero un buen documento a una llamada larga. Bonsáis, café negro, migraciones limpias.'),
     values: ['craft', 'autonomy', 'balance'],
@@ -157,8 +157,8 @@ export const peopleA = (): Person[] => [
     visibility: { preferences: 'organization', intro: 'organization', journey: 'shared' },
   }),
   person({
-    id: 'sofia', first: 'Sofía', last: 'Álvarez', role: l('Site Reliability Engineer', 'Engenheira de Confiabilidade', 'Ingeniera de Fiabilidad'),
-    departmentId: 'engineering', teamId: 'foundation', managerId: 'ines', location: 'Madrid', joinedDays: 540, availability: 'available',
+    id: 'sarah', first: 'Sarah', last: 'Collins', role: l('Site Reliability Engineer', 'Engenheira de Confiabilidade', 'Ingeniera de Fiabilidad'),
+    departmentId: 'engineering', teamId: 'foundation', managerId: 'megan', location: 'Madrid', joinedDays: 540, availability: 'available',
     headline: l('Calm in the fire, loud at the party.', 'Calma no incêndio, barulhenta na festa.', 'Tranquila en el incendio, ruidosa en la fiesta.'),
     intro: l('I read dashboards like other people read horoscopes, except mine come true. On weekends I climb things.', 'Leio painéis como outras pessoas leem horóscopo, só que os meus se cumprem. No fim de semana, escalo coisas.', 'Leo paneles como otros leen el horóscopo, solo que los míos se cumplen. Los fines de semana escalo cosas.'),
     values: ['courage', 'humour', 'collaboration'],
@@ -171,7 +171,7 @@ export const peopleA = (): Person[] => [
     interests: ['hiking', 'music', 'volunteering'],
     tone: 'peach',
     journey: [['achievement', 180, l('Halved the number of night alerts', 'Reduzi à metade os alertas noturnos', 'Reduje a la mitad las alertas nocturnas')]],
-    voice: [24, l('Sofía, from Madrid. If something is on fire, breathe, then call me. If nothing is on fire, call me anyway.', 'Sofía, de Madri. Se algo pegar fogo, respire e me ligue. Se nada estiver pegando fogo, me ligue também.', 'Sofía, de Madrid. Si algo arde, respira y llámame. Si no arde nada, llámame igual.')],
+    voice: [24, l('Sarah, from Madrid. If something is on fire, breathe, then call me. If nothing is on fire, call me anyway.', 'Sarah, de Madri. Se algo pegar fogo, respire e me ligue. Se nada estiver pegando fogo, me ligue também.', 'Sarah, de Madrid. Si algo arde, respira y llámame. Si no arde nada, llámame igual.')],
     visibility: { voice: 'organization' },
   }),
   person({
@@ -191,8 +191,8 @@ export const peopleA = (): Person[] => [
     journey: [['role', 1450, l('Became Head of Engineering', 'Assumi a diretoria de Engenharia', 'Pasé a dirigir Ingeniería')], ['milestone', 270, l('Opened the first apprenticeship', 'Abri o primeiro programa de aprendizes', 'Abrí el primer programa de aprendices')]],
   }),
   person({
-    id: 'yara', first: 'Yara', last: 'Haddad', role: l('Accessibility & Quality Engineer', 'Engenheira de Acessibilidade e Qualidade', 'Ingeniera de Accesibilidad y Calidad'), mentor: true,
-    departmentId: 'engineering', teamId: 'foundation', managerId: 'ines', location: 'Berlin', joinedDays: 450, availability: 'mentoring',
+    id: 'lauren', first: 'Lauren', last: 'Hayes', role: l('Accessibility & Quality Engineer', 'Engenheira de Acessibilidade e Qualidade', 'Ingeniera de Accesibilidad y Calidad'), mentor: true,
+    departmentId: 'engineering', teamId: 'foundation', managerId: 'megan', location: 'Berlin', joinedDays: 450, availability: 'mentoring',
     headline: l('If not everyone can use it, it is not finished.', 'Se nem todo mundo consegue usar, não está pronto.', 'Si no todos pueden usarlo, no está terminado.'),
     intro: l('My brother is blind and he is my toughest reviewer. I test with a keyboard, a screen reader and a lot of tea.', 'Meu irmão é cego e é meu revisor mais exigente. Testo com teclado, leitor de tela e muito chá.', 'Mi hermano es ciego y es mi revisor más exigente. Pruebo con teclado, lector de pantalla y mucho té.'),
     values: ['inclusion', 'empathy', 'courage'],

@@ -14,8 +14,8 @@ export const pt: Dictionary = {
   nav: {
     personal: 'Pessoal', people: 'Pessoas', management: 'Gestão', workspace: 'Espaço', more: 'Mais', main: 'Navegação principal', section: 'Navegação da seção',
     profile: 'Meu Perfil', mood: 'Meu Humor', development: 'Meu Desenvolvimento', voice: 'Minha Voz', journal: 'Meu Diário',
-    directory: 'Diretório de Pessoas', teams: 'Equipes', skills: 'Competências & Talentos', connections: 'Conexões',
-    insights: 'Insights da Equipe', oneOnOnes: 'Conversas 1:1', plans: 'Planos de Desenvolvimento', recognition: 'Reconhecimento',
+    directory: 'Diretório de Pessoas', directoryShort: 'Pessoas', teams: 'Equipes', skills: 'Competências & Talentos', connections: 'Conexões',
+    insights: 'Insights da Equipe', oneOnOnes: 'Conversas 1:1', oneOnOnesShort: '1:1', plans: 'Planos de Desenvolvimento', recognition: 'Reconhecimento',
     overview: 'Visão Geral', organization: 'Organização', settings: 'Configurações',
     employeeMode: 'Colaborador', managementMode: 'Pessoas & Cultura', switchMode: 'Escolher experiência',
     switchPerson: 'Perfis de demonstração', switchHint: 'Veja a Numa como outra pessoa. Tudo o que você muda fica neste navegador.',

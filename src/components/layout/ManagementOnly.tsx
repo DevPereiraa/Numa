@@ -12,7 +12,7 @@ export function ManagementOnly({ children }: { children: ReactNode }) {
     <EmptyState title={t.nav.managementOnly} text={t.nav.managementOnlyText}>
       {me.access !== 'employee'
         ? <Button variant="primary" onClick={() => setMode('management')}>{t.nav.switchTo}</Button>
-        : <Button variant="primary" onClick={() => signInAs('theo', 'management')}>{fill(t.nav.becomeManager, { name: byId('theo')?.first ?? '' })}</Button>}
+        : <Button variant="primary" onClick={() => signInAs('ryan', 'management')}>{fill(t.nav.becomeManager, { name: byId('ryan')?.first ?? '' })}</Button>}
     </EmptyState>
   )
 }

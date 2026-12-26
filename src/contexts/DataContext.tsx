@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createSeed, DB_VERSION, DEFAULT_SETTINGS } from '@/mocks/seed'
 import { audienceFor, canSeeSection, manages } from '@/services/privacy'
-import { clearDemoData, KEYS, read, remove, write } from '@/services/storage'
-import type { Audience, Database, Mode, Person, SectionKey, Tone, UserSettings } from '@/types'
+import { currentId, migrate } from '@/services/migrate'
+import { clearDemoData, KEYS, read, write } from '@/services/storage'
+import type { Audience, Database, Mode, Person, SectionKey, UserSettings } from '@/types'
 import { useToast } from './ToastContext'
 import { useI18n } from '@/hooks/useI18n'
 
@@ -27,28 +28,20 @@ interface Data {
 
 const Ctx = createContext<Data | null>(null)
 
-/** Brings data saved by an earlier version up to date, keeping what the user changed. */
-const migrate = (saved: Database): Database => {
-  // v3 renamed the main demo profile
-  const db = JSON.parse(JSON.stringify(saved).replaceAll('marina', 'emily').replaceAll(', ma-REE-na', '').replaceAll('Marina', 'Emily').replaceAll('Duarte', 'Parker').replaceAll('duarte', 'parker')) as Database
-  // v1 described an illustrated portrait; only its colour is still used
-  const people = db.people.map((p) => ({ ...p, tone: p.tone ?? (p as unknown as { look?: { tone: Tone } }).look?.tone ?? 'lilac' }))
-  return { ...db, version: DB_VERSION, people }
-}
-
 const loadDb = (): Database => {
   const saved = read<Database>(KEYS.db)
   if (!Array.isArray(saved?.people)) return createSeed()
   if (saved.version === DB_VERSION) return saved
   if (saved.version > DB_VERSION) return createSeed()
-  const recording = read<string>(KEYS.audio('marina'))
-  if (recording && write(KEYS.audio('emily'), recording)) remove(KEYS.audio('marina'))
   return migrate(saved)
 }
 
 export function DataProvider({ children }: { children: ReactNode }) {
   const [db, setDb] = useState(loadDb)
-  const [session, setSession] = useState<Session>(() => read<Session>(KEYS.session) ?? { meId: 'emily', mode: 'employee' })
+  const [session, setSession] = useState<Session>(() => {
+    const saved = read<Session>(KEYS.session)
+    return saved ? { ...saved, meId: currentId(saved.meId) } : { meId: 'emily', mode: 'employee' }
+  })
   const toast = useToast()
   const { t } = useI18n()
   const warned = useRef(false)
